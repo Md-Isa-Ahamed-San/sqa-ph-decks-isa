@@ -9,14 +9,16 @@ import {
   Sparkles,
   Command,
   Monitor,
+  FileText,
 } from "lucide-react";
 import type { DeckMeta } from "~/lib/types";
 
 interface DeckSearchListProps {
   decks: DeckMeta[];
+  scriptSlugs: string[];
 }
 
-export function DeckSearchList({ decks }: DeckSearchListProps) {
+export function DeckSearchList({ decks, scriptSlugs }: DeckSearchListProps) {
   const [query, setQuery] = useState("");
 
   const filteredDecks = useMemo(() => {
@@ -34,8 +36,8 @@ export function DeckSearchList({ decks }: DeckSearchListProps) {
   }, [decks, query]);
 
   const slideCountMap: Record<string, number> = {
-    "01_start_your_qa_career": 15,
-    "02_requirements_to_test_design": 12,
+    "01_sqa_foundations_mindset_career": 10,
+    "02_sdlc_models_waterfall_vmodel_iterative": 9,
   };
 
   return (
@@ -150,13 +152,24 @@ export function DeckSearchList({ decks }: DeckSearchListProps) {
                       </span>
                     </div>
 
-                    <Link
-                      href={`/deck/${deck.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 font-mono text-xs font-semibold text-white shadow-sm hover:bg-violet-500 active:scale-95 transition-all"
-                    >
-                      Open Deck
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
+                    <div className="flex items-center gap-2">
+                      {scriptSlugs.includes(deck.slug) && (
+                        <Link
+                          href={`/script/${deck.slug}`}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-violet-500/30 bg-violet-500/10 px-4 py-2 font-mono text-xs font-semibold text-violet-200 hover:bg-violet-500/20 active:scale-95 transition-all"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          Open Script
+                        </Link>
+                      )}
+                      <Link
+                        href={`/deck/${deck.slug}`}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 font-mono text-xs font-semibold text-white shadow-sm hover:bg-violet-500 active:scale-95 transition-all"
+                      >
+                        Open Deck
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>

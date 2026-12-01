@@ -8,7 +8,14 @@ export type PresentationTheme =
   | "ph-neon-violet"
   | "ph-brand"
   | "cyber-cyan"
-  | "sunset-amber";
+  | "sunset-amber"
+  // Extra experimental themes (quick checking, not design-system bound)
+  | "daylight"
+  | "solarized-light"
+  | "dim-slate"
+  | "nord"
+  | "dracula"
+  | "solarized-dark";
 
 export interface ThemeOption {
   id: PresentationTheme;
@@ -53,6 +60,49 @@ export const THEME_OPTIONS: ThemeOption[] = [
     accent: "#F59E0B",
     bg: "#131215",
     qc: "#FB923C",
+  },
+  // --- Extra experimental themes ---
+  {
+    id: "daylight",
+    name: "Daylight (Light)",
+    accent: "#4F46E5",
+    bg: "#F8FAFC",
+    qc: "#0891B2",
+  },
+  {
+    id: "solarized-light",
+    name: "Solarized Light",
+    accent: "#268BD2",
+    bg: "#FDF6E3",
+    qc: "#2AA198",
+  },
+  {
+    id: "dim-slate",
+    name: "Dim Slate (Soft Dark)",
+    accent: "#2DD4BF",
+    bg: "#1E293B",
+    qc: "#38BDF8",
+  },
+  {
+    id: "nord",
+    name: "Nord (Muted Dark)",
+    accent: "#88C0D0",
+    bg: "#2E3440",
+    qc: "#8FBCBB",
+  },
+  {
+    id: "dracula",
+    name: "Dracula",
+    accent: "#BD93F9",
+    bg: "#282A36",
+    qc: "#8BE9FD",
+  },
+  {
+    id: "solarized-dark",
+    name: "Solarized Dark",
+    accent: "#268BD2",
+    bg: "#002B36",
+    qc: "#2AA198",
   },
 ];
 

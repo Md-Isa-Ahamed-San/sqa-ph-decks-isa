@@ -242,6 +242,257 @@
             --gray-line: rgba(255, 255, 255, 0.08);
         }
 
+        /* ===========================================
+           EXTRA EXPERIMENTAL THEMES (for quick checking)
+           Not bound to the design system — swap with `T`.
+           =========================================== */
+
+        /* --- LIGHT THEME: Daylight (clean light / "low dark") --- */
+        [data-theme="daylight"] {
+            --theme-name: 'Daylight';
+            --accent: #4F46E5;
+            --accent-dim: #3730A3;
+            --accent-rgb: 79, 70, 229;
+            --accent-contrast-text: #FFFFFF;
+            --circle-bg: #EEF2FF;
+            --bg-deep: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-card-2: #F1F5F9;
+            --bg-card-hover: #E2E8F0;
+            --stage-bg: #CBD5E1;
+            --slide-bg: #F8FAFC;
+            --cream: #0F172A;
+            --cream-muted: #475569;
+            --cream-dim: #94A3B8;
+            --qc-accent: #0891B2;
+            --qc-accent-rgb: 8, 145, 178;
+            --test-accent: #DB2777;
+            --test-accent-rgb: 219, 39, 119;
+            --green: var(--accent);
+            --green-dim: var(--accent-dim);
+            --green-glow: rgba(var(--accent-rgb), 0.14);
+            --green-bg: rgba(var(--accent-rgb), 0.08);
+            --red: #DC2626;
+            --red-bg: rgba(220, 38, 38, 0.1);
+            --red-border: rgba(220, 38, 38, 0.3);
+            --blue: #2563EB;
+            --blue-bg: rgba(37, 99, 235, 0.1);
+            --blue-border: rgba(37, 99, 235, 0.3);
+            --orange: #EA580C;
+            --orange-bg: rgba(234, 88, 12, 0.1);
+            --orange-border: rgba(234, 88, 12, 0.3);
+            --purple: #7C3AED;
+            --purple-bg: rgba(124, 58, 237, 0.1);
+            --purple-border: rgba(124, 58, 237, 0.3);
+            --yellow: #CA8A04;
+            --gray-line: rgba(15, 23, 42, 0.12);
+        }
+
+        /* --- LIGHT THEME: Solarized Light --- */
+        [data-theme="solarized-light"] {
+            --theme-name: 'Solarized Light';
+            --accent: #268BD2;
+            --accent-dim: #1E6FA8;
+            --accent-rgb: 38, 139, 210;
+            --accent-contrast-text: #FFFFFF;
+            --circle-bg: #EEE8D5;
+            --bg-deep: #FDF6E3;
+            --bg-card: #FFFCF2;
+            --bg-card-2: #EEE8D5;
+            --bg-card-hover: #E3DCC4;
+            --stage-bg: #D9D2BE;
+            --slide-bg: #FDF6E3;
+            --cream: #073642;
+            --cream-muted: #586E75;
+            --cream-dim: #93A1A1;
+            --qc-accent: #2AA198;
+            --qc-accent-rgb: 42, 161, 152;
+            --test-accent: #D33682;
+            --test-accent-rgb: 211, 54, 130;
+            --green: var(--accent);
+            --green-dim: var(--accent-dim);
+            --green-glow: rgba(var(--accent-rgb), 0.14);
+            --green-bg: rgba(var(--accent-rgb), 0.08);
+            --red: #DC322F;
+            --red-bg: rgba(220, 50, 47, 0.1);
+            --red-border: rgba(220, 50, 47, 0.3);
+            --blue: #268BD2;
+            --blue-bg: rgba(38, 139, 210, 0.1);
+            --blue-border: rgba(38, 139, 210, 0.3);
+            --orange: #CB4B16;
+            --orange-bg: rgba(203, 75, 22, 0.1);
+            --orange-border: rgba(203, 75, 22, 0.3);
+            --purple: #6C71C4;
+            --purple-bg: rgba(108, 113, 196, 0.1);
+            --purple-border: rgba(108, 113, 196, 0.3);
+            --yellow: #B58900;
+            --gray-line: rgba(101, 123, 131, 0.22);
+        }
+
+        /* --- SOFT DARK THEME: Dim Slate (low-contrast / easy on eyes) --- */
+        [data-theme="dim-slate"] {
+            --theme-name: 'Dim Slate';
+            --accent: #2DD4BF;
+            --accent-dim: #14B8A6;
+            --accent-rgb: 45, 212, 191;
+            --accent-contrast-text: #06201C;
+            --circle-bg: #273449;
+            --bg-deep: #1E293B;
+            --bg-card: #263449;
+            --bg-card-2: #2E3D54;
+            --bg-card-hover: #374862;
+            --stage-bg: #0F172A;
+            --slide-bg: #1E293B;
+            --cream: #E2E8F0;
+            --cream-muted: #94A3B8;
+            --cream-dim: #64748B;
+            --qc-accent: #38BDF8;
+            --qc-accent-rgb: 56, 189, 248;
+            --test-accent: #F472B6;
+            --test-accent-rgb: 244, 114, 182;
+            --green: var(--accent);
+            --green-dim: var(--accent-dim);
+            --green-glow: rgba(var(--accent-rgb), 0.16);
+            --green-bg: rgba(var(--accent-rgb), 0.08);
+            --red: #F87171;
+            --red-bg: rgba(248, 113, 113, 0.1);
+            --red-border: rgba(248, 113, 113, 0.25);
+            --blue: #60A5FA;
+            --blue-bg: rgba(96, 165, 250, 0.1);
+            --blue-border: rgba(96, 165, 250, 0.25);
+            --orange: #FB923C;
+            --orange-bg: rgba(251, 146, 60, 0.1);
+            --orange-border: rgba(251, 146, 60, 0.25);
+            --purple: #C084FC;
+            --purple-bg: rgba(192, 132, 252, 0.1);
+            --purple-border: rgba(192, 132, 252, 0.25);
+            --yellow: #FBBF24;
+            --gray-line: rgba(255, 255, 255, 0.09);
+        }
+
+        /* --- DARK THEME: Nord (muted arctic) --- */
+        [data-theme="nord"] {
+            --theme-name: 'Nord';
+            --accent: #88C0D0;
+            --accent-dim: #5E81AC;
+            --accent-rgb: 136, 192, 208;
+            --accent-contrast-text: #1A1F27;
+            --circle-bg: #3B4252;
+            --bg-deep: #2E3440;
+            --bg-card: #3B4252;
+            --bg-card-2: #434C5E;
+            --bg-card-hover: #4C566A;
+            --stage-bg: #272C36;
+            --slide-bg: #2E3440;
+            --cream: #ECEFF4;
+            --cream-muted: #D8DEE9;
+            --cream-dim: #9AA4B8;
+            --qc-accent: #8FBCBB;
+            --qc-accent-rgb: 143, 188, 187;
+            --test-accent: #B48EAD;
+            --test-accent-rgb: 180, 142, 173;
+            --green: var(--accent);
+            --green-dim: var(--accent-dim);
+            --green-glow: rgba(var(--accent-rgb), 0.16);
+            --green-bg: rgba(var(--accent-rgb), 0.08);
+            --red: #BF616A;
+            --red-bg: rgba(191, 97, 106, 0.12);
+            --red-border: rgba(191, 97, 106, 0.3);
+            --blue: #81A1C1;
+            --blue-bg: rgba(129, 161, 193, 0.12);
+            --blue-border: rgba(129, 161, 193, 0.3);
+            --orange: #D08770;
+            --orange-bg: rgba(208, 135, 112, 0.12);
+            --orange-border: rgba(208, 135, 112, 0.3);
+            --purple: #B48EAD;
+            --purple-bg: rgba(180, 142, 173, 0.12);
+            --purple-border: rgba(180, 142, 173, 0.3);
+            --yellow: #EBCB8B;
+            --gray-line: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- DARK THEME: Dracula --- */
+        [data-theme="dracula"] {
+            --theme-name: 'Dracula';
+            --accent: #BD93F9;
+            --accent-dim: #9D74E0;
+            --accent-rgb: 189, 147, 249;
+            --accent-contrast-text: #1A1726;
+            --circle-bg: #343746;
+            --bg-deep: #282A36;
+            --bg-card: #343746;
+            --bg-card-2: #3C3F52;
+            --bg-card-hover: #44475A;
+            --stage-bg: #21222C;
+            --slide-bg: #282A36;
+            --cream: #F8F8F2;
+            --cream-muted: #BDC0D0;
+            --cream-dim: #8A8DA3;
+            --qc-accent: #8BE9FD;
+            --qc-accent-rgb: 139, 233, 253;
+            --test-accent: #FF79C6;
+            --test-accent-rgb: 255, 121, 198;
+            --green: var(--accent);
+            --green-dim: var(--accent-dim);
+            --green-glow: rgba(var(--accent-rgb), 0.16);
+            --green-bg: rgba(var(--accent-rgb), 0.08);
+            --red: #FF5555;
+            --red-bg: rgba(255, 85, 85, 0.12);
+            --red-border: rgba(255, 85, 85, 0.3);
+            --blue: #8BE9FD;
+            --blue-bg: rgba(139, 233, 253, 0.12);
+            --blue-border: rgba(139, 233, 253, 0.3);
+            --orange: #FFB86C;
+            --orange-bg: rgba(255, 184, 108, 0.12);
+            --orange-border: rgba(255, 184, 108, 0.3);
+            --purple: #BD93F9;
+            --purple-bg: rgba(189, 147, 249, 0.12);
+            --purple-border: rgba(189, 147, 249, 0.3);
+            --yellow: #F1FA8C;
+            --gray-line: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- DARK THEME: Solarized Dark (low contrast) --- */
+        [data-theme="solarized-dark"] {
+            --theme-name: 'Solarized Dark';
+            --accent: #268BD2;
+            --accent-dim: #1E6FA8;
+            --accent-rgb: 38, 139, 210;
+            --accent-contrast-text: #E8F0F3;
+            --circle-bg: #073642;
+            --bg-deep: #002B36;
+            --bg-card: #073642;
+            --bg-card-2: #0A4250;
+            --bg-card-hover: #0E4C5C;
+            --stage-bg: #00212B;
+            --slide-bg: #002B36;
+            --cream: #EEE8D5;
+            --cream-muted: #93A1A1;
+            --cream-dim: #657B83;
+            --qc-accent: #2AA198;
+            --qc-accent-rgb: 42, 161, 152;
+            --test-accent: #D33682;
+            --test-accent-rgb: 211, 54, 130;
+            --green: var(--accent);
+            --green-dim: var(--accent-dim);
+            --green-glow: rgba(var(--accent-rgb), 0.16);
+            --green-bg: rgba(var(--accent-rgb), 0.08);
+            --red: #DC322F;
+            --red-bg: rgba(220, 50, 47, 0.12);
+            --red-border: rgba(220, 50, 47, 0.3);
+            --blue: #268BD2;
+            --blue-bg: rgba(38, 139, 210, 0.12);
+            --blue-border: rgba(38, 139, 210, 0.3);
+            --orange: #CB4B16;
+            --orange-bg: rgba(203, 75, 22, 0.12);
+            --orange-border: rgba(203, 75, 22, 0.3);
+            --purple: #6C71C4;
+            --purple-bg: rgba(108, 113, 196, 0.12);
+            --purple-border: rgba(108, 113, 196, 0.3);
+            --yellow: #B58900;
+            --gray-line: rgba(255, 255, 255, 0.09);
+        }
+
 
 /* ==================== core/css/base.css ==================== */
 /* ===========================================
@@ -874,7 +1125,7 @@
            =========================================== */
         .page-num {
             position: absolute;
-            bottom: 28px;
+            bottom: 54px;
             right: 100px;
             font-family: var(--font-mono);
             font-size: 13px;
@@ -1311,7 +1562,7 @@
         }
         .root-bangla {
             font-family: var(--font-bangla);
-            font-size: 16px;
+            font-size: 18px;
             color: var(--cream-muted);
             margin-bottom: 16px;
         }
@@ -1415,13 +1666,13 @@
         .card-name {
             font-family: var(--font-display);
             font-weight: 700;
-            font-size: 22px;
+            font-size: 24px;
             color: var(--cream);
             line-height: 1;
         }
         .card-desc {
             font-family: var(--font-bangla);
-            font-size: 17px;
+            font-size: 20px;
             color: var(--cream-muted);
             line-height: 1.4;
             margin: 4px 0 6px 0;
@@ -1440,11 +1691,12 @@
         .coding-meter {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 4px 10px;
+            gap: 6px;
+            padding: 4px 8px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.07);
             border-radius: 8px;
+            flex-shrink: 0;
         }
         .meter-label {
             font-family: var(--font-bangla);

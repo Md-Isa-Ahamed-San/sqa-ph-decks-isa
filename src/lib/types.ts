@@ -256,6 +256,7 @@ export type SlideDefinition =
       stepCount?: number;
       id?: string;
       initialStep?: number;
+      hideLogo?: boolean; // skip the global top-right logo (e.g. full-bleed image slides)
     };
 
 export interface Deck {

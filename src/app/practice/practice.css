@@ -1,0 +1,139 @@
+/* Practice App — glassmorphism design system.
+   No colors are hardcoded here: everything derives from the shared theme
+   engine's CSS variables (globals.css, [data-theme="..."]), so switching
+   themes (press "T", or the toggle button) re-skins this app too. */
+
+.practice-shell {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-deep);
+  color: var(--cream);
+  overflow-x: clip;
+}
+
+.practice-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.practice-glow {
+  position: fixed;
+  top: -220px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+  width: 760px;
+  height: 500px;
+  border-radius: 999px;
+  filter: blur(130px);
+  opacity: 0.4;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 45%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 15%, transparent) 50%,
+    transparent 80%
+  );
+}
+
+.glass-panel {
+  position: relative;
+  background: color-mix(in srgb, var(--bg-card) 55%, transparent);
+  border: 1px solid var(--gray-line);
+  border-radius: 20px;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.glass-interactive {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.glass-interactive:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.glass-input {
+  background: color-mix(in srgb, var(--bg-card) 65%, transparent);
+  border: 1px solid var(--gray-line);
+  border-radius: 12px;
+  color: var(--cream);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.glass-input::placeholder {
+  color: var(--cream-dim);
+}
+.glass-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.glass-input.has-error {
+  border-color: color-mix(in srgb, var(--red) 55%, transparent);
+}
+.glass-input.has-error:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 18%, transparent);
+}
+
+.practice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+.practice-btn:active {
+  transform: scale(0.96);
+}
+
+.practice-btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast-text);
+}
+.practice-btn-primary:hover {
+  background: var(--accent-dim);
+}
+
+.practice-btn-dark {
+  background: var(--cream);
+  color: var(--bg-deep);
+}
+.practice-btn-dark:hover {
+  opacity: 0.85;
+}
+
+.practice-btn-ghost {
+  background: color-mix(in srgb, var(--bg-card) 40%, transparent);
+  border: 1px solid var(--gray-line);
+  color: var(--cream-muted);
+}
+.practice-btn-ghost:hover {
+  color: var(--cream);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.practice-badge {
+  background: var(--accent);
+  color: var(--accent-contrast-text);
+}
+
+.practice-chip {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.practice-icon-tile {
+  background: color-mix(in srgb, var(--tile-accent, var(--accent)) 16%, var(--bg-card));
+}

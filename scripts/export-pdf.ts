@@ -9,7 +9,7 @@ import path from "path";
 const defaultBaseUrl = process.env.BASE_URL ?? `http://localhost:${process.env.PORT ?? "3005"}`;
 
 async function exportDeckToPdf(
-  slug = "01_start_your_qa_career",
+  slug = "01_sqa_foundations_mindset_career",
   baseUrl = defaultBaseUrl
 ) {
   console.log(`[Export] Starting PDF export for deck: ${slug}...`);
@@ -102,7 +102,7 @@ async function exportDeckToPdf(
   await browser.close();
 }
 
-const targetSlug = process.argv[2] ?? "01_start_your_qa_career";
+const targetSlug = process.argv[2] ?? "01_sqa_foundations_mindset_career";
 const serverUrl =
   process.argv[3] ?? process.env.BASE_URL ?? "http://localhost:3005";
 

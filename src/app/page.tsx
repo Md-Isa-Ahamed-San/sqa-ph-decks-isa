@@ -1,6 +1,7 @@
-import { deckMetas } from "~/decks";
+import Link from "next/link";
+import { deckMetas, scriptRegistry } from "~/decks";
 import { DeckSearchList } from "~/components/ui/DeckSearchList";
-import { Layers, Monitor, Sparkles } from "lucide-react";
+import { Layers, Monitor, Sparkles, FlaskConical } from "lucide-react";
 
 export const metadata = {
   title: "SQA Slide Hub — Programming Hero",
@@ -44,11 +45,18 @@ export default function HomePage() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               2 Decks Live
             </span>
+            <Link
+              href="/practice"
+              className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/25 bg-violet-500/10 px-3 py-1 font-mono text-xs font-medium text-violet-300 transition-colors hover:bg-violet-500/20"
+            >
+              <FlaskConical className="h-3.5 w-3.5" />
+              Practice App
+            </Link>
           </div>
         </div>
       </nav>
@@ -87,7 +95,7 @@ export default function HomePage() {
         </header>
 
         {/* Deck Search and Presentation Cards */}
-        <DeckSearchList decks={deckMetas} />
+        <DeckSearchList decks={deckMetas} scriptSlugs={Object.keys(scriptRegistry)} />
       </div>
     </main>
   );

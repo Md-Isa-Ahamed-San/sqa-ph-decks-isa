@@ -44,3 +44,8 @@ yarn-error.log*
 
 # idea files
 .idea
+
+# graphify knowledge graph
+graphify-out/
+
+.vercel

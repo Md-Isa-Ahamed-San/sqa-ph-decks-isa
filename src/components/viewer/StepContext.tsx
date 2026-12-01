@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext } from "react";
 import { motion, type HTMLMotionProps } from "motion/react";
+import { EASE_OUT_EXPO, DUR } from "~/lib/motion";
 
 interface StepContextValue {
   currentStep: number;
@@ -78,8 +79,8 @@ export function StepReveal({
         scale: isVisible ? 1 : 0.98,
       }}
       transition={{
-        duration: 0.35,
-        ease: [0.16, 1, 0.3, 1],
+        duration: DUR.step,
+        ease: EASE_OUT_EXPO,
       }}
       className={className}
       style={{

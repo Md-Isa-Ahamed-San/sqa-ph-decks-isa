@@ -69,26 +69,6 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
   const [showNotes, setShowNotes] = useState<boolean>(false);
   const [showJumpModal, setShowJumpModal] = useState<boolean>(false);
   const [jumpInputValue, setJumpInputValue] = useState<string>("");
-  const [isControlsVisible, setIsControlsVisible] = useState<boolean>(true);
-  const hideTimerRef = React.useRef<NodeJS.Timeout | null>(null);
-
-  // Auto-hide nav pill and counter after ~2s without mouse movement
-  useEffect(() => {
-    function onMouseMove() {
-      setIsControlsVisible(true);
-      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-      hideTimerRef.current = setTimeout(() => {
-        setIsControlsVisible(false);
-      }, 2000);
-    }
-
-    window.addEventListener("mousemove", onMouseMove);
-    return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-    };
-  }, []);
-
   // Sync slide change to URL (?slide=N)
   const syncUrl = useCallback((slideIdx: number) => {
     const slideNum = slideIdx + 1;
@@ -288,7 +268,7 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
       totalSteps={totalSteps}
       isExport={isExportParam}
     >
-      <DeckStage isFullscreen={isFullscreen} isIdle={!isControlsVisible}>
+      <DeckStage isFullscreen={isFullscreen}>
         {/* Render all slides - NEVER display: none. Switching via opacity / visibility / pointer-events */}
         {deck.slides.map((slide, index) => {
           const isActive = index === currentSlideIndex;
@@ -312,33 +292,39 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
               data-step={effectiveStep}
               data-initial-step={slide.initialStep}
             >
-              <SlideRenderer
-                slide={slide}
-                slideIndex={index}
-                totalSlides={totalSlides}
-                module={deck.meta.module}
-                videoNo={deck.meta.videoNo}
-              />
+              {/* Small brand logo, top-right on every slide except the hero (which has its own) */}
+              {index > 0 && !(slide.type === "custom" && slide.hideLogo) && (
+                <img
+                  src="/ph-logo-svg/Main-White.svg"
+                  alt="Programming Hero"
+                  style={{ position: "absolute", top: "36px", right: "100px", height: "28px", width: "auto", opacity: 0.85, zIndex: 20, pointerEvents: "none" }}
+                />
+              )}
+              {/* Per-slide step: hidden slides stay at their initial step so they don't flash a stale reveal state */}
+              <StepProvider
+                currentStep={effectiveStep}
+                totalSteps={slideSteps}
+                isExport={isExportParam}
+              >
+                <SlideRenderer
+                  slide={slide}
+                  slideIndex={index}
+                  totalSlides={totalSlides}
+                  module={deck.meta.module}
+                  videoNo={deck.meta.videoNo}
+                />
+              </StepProvider>
             </section>
           );
         })}
       </DeckStage>
 
       {/* Floating UI Chrome (hidden during recording mode / fullscreen, auto-hide on idle) */}
-      <nav
-        onMouseEnter={() => {
-          setIsControlsVisible(true);
-          if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-        }}
-        className={`deck-ui-chrome fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border border-card-border bg-stage-bg/90 px-5 py-2.5 shadow-2xl backdrop-blur-xl transition-all duration-300 ${
-          isControlsVisible
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 translate-y-3 pointer-events-none"
-        }`}
-      >
+      {/* Docked UI chrome: slim bar flush with the bottom edge, always visible */}
+      <nav className="deck-ui-chrome fixed inset-x-0 bottom-0 z-50 flex h-10 items-center justify-center gap-2 border-t border-card-border bg-stage-bg/95 px-6 backdrop-blur-xl">
         <Link
           href="/"
-          className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
+          className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
           title="Home - Deck Library"
         >
           <Home className="h-4 w-4" />
@@ -352,10 +338,10 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
             currentSlideIndex === 0 &&
             currentStep <= (currentSlide?.initialStep ?? 0)
           }
-          className="flex h-9 w-9 items-center justify-center rounded-full text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+          className="flex h-7 w-7 items-center justify-center rounded-full text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
           title="Previous Step / Slide (← / ↑)"
         >
-          <ChevronLeft className="h-5 w-5" />
+          <ChevronLeft className="h-4 w-4" />
         </button>
 
         <button
@@ -373,14 +359,26 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
           </span>
 
           {totalSteps > 0 && !isExportParam && (
-            <span className="ml-2 rounded bg-qa-cyan/15 px-2 py-0.5 text-xs font-bold text-qa-cyan">
-              Step {currentStep}/{totalSteps}
+            <span
+              className="ml-2 flex items-center gap-1.5"
+              role="img"
+              aria-label={`Step ${currentStep} of ${totalSteps}`}
+              title={`Step ${currentStep}/${totalSteps}`}
+            >
+              {Array.from({ length: totalSteps }, (_, i) => (
+                <span
+                  key={i}
+                  className={`h-2 w-2 rounded-full transition-colors duration-200 ${
+                    i < currentStep ? "bg-qa-cyan" : "bg-white/25"
+                  }`}
+                />
+              ))}
             </span>
           )}
         </button>
 
         {/* Progress bar: fill width = (slideIndex + stepFraction) / total */}
-        <div className="progress-track w-24 h-1.5 bg-white/10 rounded-full overflow-hidden shrink-0 mx-1">
+        <div className="progress-track w-72 h-1.5 bg-white/10 rounded-full overflow-hidden shrink-0 mx-1">
           <div
             className="progress-fill h-full bg-qa-cyan rounded-full transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
@@ -392,10 +390,10 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
           disabled={
             currentSlideIndex === totalSlides - 1 && currentStep >= totalSteps
           }
-          className="flex h-9 w-9 items-center justify-center rounded-full text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+          className="flex h-7 w-7 items-center justify-center rounded-full text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
           title="Next Step / Slide (→ / Space / ↓)"
         >
-          <ChevronRight className="h-5 w-5" />
+          <ChevronRight className="h-4 w-4" />
         </button>
 
         <div className="h-4 w-px bg-white/15" />
@@ -403,7 +401,7 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
         {/* Theme Picker Button */}
         <button
           onClick={toggleThemeModal}
-          className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
+          className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
           title="Switch Theme (T)"
         >
           <Palette className="h-4 w-4" />
@@ -415,7 +413,7 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
             setJumpInputValue(String(currentSlideIndex + 1));
             setShowJumpModal(true);
           }}
-          className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
+          className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
           title="Jump to Slide (G)"
         >
           <Hash className="h-4 w-4" />
@@ -424,7 +422,7 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
         {currentSlide?.notes && (
           <button
             onClick={() => setShowNotes((v) => !v)}
-            className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+            className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
               showNotes
                 ? "bg-ph-purple text-white"
                 : "text-slate-400 hover:bg-white/10 hover:text-white"
@@ -437,7 +435,7 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
 
         <button
           onClick={toggleFullscreen}
-          className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
+          className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
           title="Toggle Fullscreen Recording Mode (F)"
         >
           {isFullscreen ? (
