@@ -3,15 +3,15 @@ import type { ScriptSlide } from "~/lib/script";
 export const script: ScriptSlide[] = [
   {
     title: "Start Your QA Career",
-    text: `আচ্ছা, ধরো তুমি প্রতিদিন নানা software ব্যবহার করছো। কখনো ভেবেছো, সেই software ঠিকঠাক কাজ করছে কিনা, সেটা কে নিশ্চিত করে? সেই মানুষটাই হলো **QA Engineer**। এই ভিডিওতে আমরা চারটা জিনিস দেখবো: QA vs QC vs Testing, QA Mindset, Career Path, আর একজন Junior QA-র সারাদিন। {চারটা chip এক এক করে পড়ো} চলো, শুরু করি।`,
+    text: `আচ্ছা, ধরো তুমি প্রতিদিন নানা software use করছো। কখনো ভেবেছো, সেই software ঠিকঠাক কাজ করছে কিনা, সেটা কে double-check করে? সেই মানুষটাই হলো **QA Engineer**। এই ভিডিওতে আমরা চারটা জিনিস দেখবো: QA vs QC vs Testing, QA Mindset, Career Path, আর একজন Junior QA-র সারাদিন। {চারটা chip এক এক করে পড়ো} চলো, শুরু করি।`,
   },
   {
     title: "One unit mix-up destroyed a Mars mission",
-    text: `একটা true story দিয়ে শুরু করি। **১৯৯৯** সালে NASA-র Mars Climate Orbiter। এক team হিসেব করেছিল Pound-force seconds-এ, আরেক team Newton-seconds-এ। শুধু unit-এর পার্থক্য, কিন্তু gap প্রায় **৪.৪৫ গুণ**। {একটু থামো} ফলাফল? spacecraft ভুল path-এ গিয়ে শেষ, **৩২৭ মিলিয়ন ডলার** নষ্ট। **ছোট ভুল, বিশাল ক্ষতি**, আর ঠিক এখানেই QA দরকার।`,
+    text: `একটা true story দিয়ে শুরু করি। **১৯৯৯** সালে NASA-র Mars Climate Orbiter। এক team হিসেব করেছিল Pound-force seconds-এ, আরেক team Newton-seconds-এ। শুধু unit আলাদা ছিল, কিন্তু gap প্রায় **৪.৪৫ গুণ**। {একটু থামো} result? spacecraft ভুল path-এ গিয়ে শেষ, **৩২৭ মিলিয়ন ডলার** নষ্ট। **ছোট ভুল, অনেক বড় loss**, আর ঠিক এখানেই QA দরকার।`,
   },
   {
     title: "SQA prevents bugs, not only finds them",
-    text: `অনেকে ভাবে QA মানে শুধু bug খোঁজা। আসলে QA bug খোঁজার চেয়ে বেশি, **bug আটকায়**। তিনটা idea মাথায় রাখো। এক, **Prevent defects**: ভুল user-এর কাছে পৌঁছানোর আগেই ধরা। দুই, **Follow quality standards**: প্রতিটা ধাপে নিয়ম আর checklist মানা। তিন, **Deliver reliable software**: এমন software, যেটা মানুষ নিশ্চিন্তে ব্যবহার করতে পারে।`,
+    text: `অনেকে ভাবে QA মানে শুধু bug খোঁজা। আসলে QA bug খোঁজার চেয়ে বেশি, **bug আটকায়**। তিনটা idea মাথায় রাখো। এক, **Prevent defects**: ভুল user-এর কাছে পৌঁছানোর আগেই ধরা। দুই, **Follow quality standards**: প্রতিটা step-এ rule আর checklist follow করা। তিন, **Deliver reliable software**: এমন software, যেটা মানুষ ভয় ছাড়া use করতে পারে।`,
   },
   {
     title: "QA vs QC vs Testing",
@@ -19,15 +19,15 @@ export const script: ScriptSlide[] = [
   },
   {
     title: "QA Mindset",
-    text: `Developer জিজ্ঞেস করে **"Does it work?"**, আর QA জিজ্ঞেস করে **"How can it break?"**। {প্রতি click-এ একটা card} প্রথমে **Critical Thinking**: যা বলা হয়েছে, সরাসরি মেনে না নিয়ে প্রশ্ন করা। যেমন, "Payment fail হলে কি টাকা কাটবে?" তারপর **Curiosity**: "Email field-এ শুধু space দিলে কী হবে? Pay button দুইবার click করলে?" আর **Attention to Detail**: button ২px সরে আছে, price-এ ৳ sign নেই, heading-এ typo। এই তিনটাই একজন QA-র আসল শক্তি।`,
+    text: `Developer জিজ্ঞেস করে **"Does it work?"**, আর QA জিজ্ঞেস করে **"How can it break?"**। {প্রতি click-এ একটা card} প্রথমে **Critical Thinking**: যা বলা হয়েছে, চোখ বন্ধ করে না মেনে প্রশ্ন করা। যেমন, "Payment fail হলে কি টাকা কাটবে?" তারপর **Curiosity**: "Email field-এ শুধু space দিলে কী হবে? Pay button দুইবার click করলে?" আর **Attention to Detail**: button ২px সরে আছে, price-এ ৳ sign নেই, heading-এ typo। এই তিনটাই একজন QA-র সবচেয়ে বড় strength।`,
   },
   {
     title: "Career Paths",
-    text: `QA-তে career কেমন? প্রায় সবাই শুরু করে **Manual QA** দিয়ে। এটাই ভিত্তি, coding লাগে সবচেয়ে কম (**১/৫**)। তারপর নিজের পথ বেছে নাও। **Automation QA**: code লিখে test নিজে নিজে চালানো, coding **৩/৫**। **Performance Tester**: app কত দ্রুত, কত user সামলায়। **Security Tester**: hacker-এর আগে দুর্বলতা খোঁজা। আর **SDET** মানে Software Development Engineer in Test, test আর development দুটোই, coding **৫/৫**। কোনো salary সংখ্যা নেই, নিজের আগ্রহ আর coding দক্ষতা দেখে পথ বাছো।`,
+    text: `QA-তে career কেমন? প্রায় সবাই শুরু করে **Manual QA** দিয়ে। এটাই base, coding লাগে সবচেয়ে কম (**১/৫**)। তারপর নিজের পথ বেছে নাও। **Automation QA**: code লিখে test নিজে নিজে চালানো, coding **৩/৫**। **Performance Tester**: app কত দ্রুত, কত user সামলায়। **Security Tester**: hacker-এর আগে vulnerability খোঁজা। আর **SDET** মানে Software Development Engineer in Test, test আর development দুটোই, coding **৫/৫**। salary-র কোনো সংখ্যা এখানে নেই। তোমার interest আর coding-এ কতটা comfortable, সেটা দেখে path বাছো।`,
   },
   {
     title: "QA Lead = strong base + wide knowledge + leadership",
-    text: `আরেকটু উপরে গেলে **QA Lead**। formula সহজ: এক জায়গায় **গভীর জ্ঞান** (Manual বা Automation), সব জায়গায় **basic idea** (API, Performance, Security, Database), আর সাথে **Leadership**: team চালানো, সিদ্ধান্ত নেওয়া, কথা বলা। একে বলে **T-shaped QA**। সব বিষয়ে expert হওয়া লাগে না, প্রতিটা script নিজে লিখতেও হয় না। কিন্তু **কখন কোন testing দরকার**, সেটা জানতে হয়।`,
+    text: `আরেকটু উপরে গেলে **QA Lead**। formula সহজ: এক জায়গায় **ভালো depth** (Manual বা Automation), সব জায়গায় **basic idea** (API, Performance, Security, Database), আর সাথে **Leadership**: team চালানো, decision নেওয়া, কথা বলা। একে বলে **T-shaped QA**। সব topic-এ expert হওয়া লাগে না, প্রতিটা script নিজে লিখতেও হয় না। কিন্তু **কখন কোন testing দরকার**, সেটা জানতে হয়।`,
   },
   {
     title: "A Junior QA's day in 5 steps",

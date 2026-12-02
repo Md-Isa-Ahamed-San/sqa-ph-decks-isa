@@ -7,27 +7,27 @@ export const script: ScriptSlide[] = [
   },
   {
     title: "Same 7 phases, different ways to move",
-    text: `একটা বাড়ি বানানোর **তিনটা উপায়** ভাবো। {তিনটা card, একটা একটা করে} **Waterfall**: পুরো বাড়ির নকশা আগে, তারপর এক ধাপ শেষ করে পরের ধাপ। **V-Model**: প্রতিটা construction ধাপের সাথে একটা inspection। **Iterative**: একটা একটা ঘর বানাও, owner-কে দেখাও, ঠিক করো। Software-ও ঠিক এভাবেই বানানো হয়। **phase একই, শুধু চলার ধরন আলাদা।**`,
+    text: `একটা বাড়ি বানানোর **তিনটা উপায়** ভাবো। {তিনটা card, একটা একটা করে} **Waterfall**: পুরো বাড়ির design আগে, তারপর এক ধাপ শেষ করে পরের ধাপ। **V-Model**: প্রতিটা construction ধাপের সাথে একটা inspection। **Iterative**: একটা একটা ঘর বানাও, owner-কে দেখাও, ঠিক করো। Software-ও ঠিক এভাবেই বানানো হয়। **phase একই, শুধু চলার ধরন আলাদা।**`,
   },
   {
     title: "Software is built in 7 phases",
-    text: `Software তৈরি হয় **৭টা phase**-এ, একে বলে **SDLC**। {wheel ঘুরিয়ে দেখাও} **১. Planning**: কী বানাবো, কত সময়, কী ঝুঁকি। **২. Requirements**: client কী চায় লিখে ফেলা। **৩. Design**: architecture আর UI plan। **৪. Development**: code লেখা। **৫. Testing**: quality যাচাই, QA-র মূল কাজ। **৬. Deployment**: user-এর কাছে release। **৭. Maintenance**: feedback দেখে fix ও improve। SDLC একটা **cycle**, সরলরেখা নয়। শেষ হলে আবার নতুন করে শুরু।`,
+    text: `Software তৈরি হয় **৭টা phase**-এ, একে বলে **SDLC**। {wheel ঘুরিয়ে দেখাও} **১. Planning**: কী বানাবো, কত সময়, কী risk। **২. Requirements**: client কী চায় লিখে ফেলা। **৩. Design**: architecture আর UI plan। **৪. Development**: code লেখা। **৫. Testing**: quality check করা, QA-র মূল কাজ। **৬. Deployment**: user-এর কাছে release। **৭. Maintenance**: feedback দেখে fix ও improve। SDLC একটা **cycle**, সোজা লাইন না। শেষ হলে আবার নতুন করে শুরু।`,
   },
   {
     title: "What Developer & QA do in each phase",
-    text: `QA কি শুধু Testing phase-এ কাজ করে? **একদম না।** {প্রতি click-এ একটা phase} **Planning**: Dev scope ঠিক করে, QA শুরুতেই ঝুঁকি খোঁজে। একেই বলে **Shift-Left**। **Requirements**: QA ফাঁক খোঁজে, acceptance criteria ঠিক করে। **Design**: QA test scenario আর strategy বানায়। **Development**: QA test case আর test data লেখে। **Testing**: সব চালায়, bug report করে, fix verify করে। **Deployment**: Smoke আর Sanity testing। **Maintenance**: Regression testing। মানে Developer কোড বানায়, আর QA **শুরু থেকে শেষ পর্যন্ত** quality নিশ্চিত করে।`,
+    text: `QA কি শুধু Testing phase-এ কাজ করে? **একদম না।** {প্রতি click-এ একটা phase} **Planning**: Dev scope ঠিক করে, QA শুরুতেই risk খোঁজে। একেই বলে **Shift-Left**। **Requirements**: QA ফাঁক খোঁজে, acceptance criteria ঠিক করে। **Design**: QA test scenario আর strategy বানায়। **Development**: QA test case আর test data লেখে। **Testing**: সব চালায়, bug report করে, fix verify করে। **Deployment**: Smoke আর Sanity testing। **Maintenance**: Regression testing। মানে Developer কোড বানায়, আর QA **শুরু থেকে শেষ পর্যন্ত** quality-র দিকে খেয়াল রাখে।`,
   },
   {
     title: "Waterfall: one straight line",
-    text: `প্রথম model, **Waterfall**। Requirements, Design, Build, Test, Deploy, Maintain, সব সোজা লাইনে। **এক ধাপ শেষ না হলে পরের ধাপ শুরু হয় না।** {তিনটা click} **Pros**: সহজ, তাই manage করাও সহজ। প্রতিটা phase শেষে পরিষ্কার document থাকে। Requirements আগে থেকে ঠিক থাকলে ভালো কাজ করে। **Cons**: Testing শুরু হয় **অনেক দেরিতে**, আর দেরিতে পাওয়া bug ঠিক করতে খরচ বেশি। Requirements বদলানো কঠিন। চালু software পাওয়া যায় একদম শেষে। **QA involvement**: QA প্রায় সবসময় **Test phase**-এ এসে যোগ দেয়।`,
+    text: `এক নম্বর model, **Waterfall**। Requirements, Design, Build, Test, Deploy, Maintain, সব সোজা লাইনে। **এক ধাপ শেষ না হলে পরের ধাপ শুরু হয় না।** {তিনটা click} **Pros**: সহজ, তাই manage করাও সহজ। প্রতিটা phase শেষে পরিষ্কার document থাকে। Requirements আগে থেকে ঠিক থাকলে ভালো কাজ করে। **Cons**: Testing শুরু হয় **অনেক দেরিতে**, আর দেরিতে পাওয়া bug ঠিক করতে খরচ বেশি। Requirements বদলানো কঠিন। চালু software পাওয়া যায় একদম শেষে। **QA involvement**: QA প্রায় সবসময় **Test phase**-এ এসে যোগ দেয়।`,
   },
   {
     title: "V-Model: every build step has a test step",
-    text: `দ্বিতীয় model, **V-Model**। **বাঁ দিকে বানানো, ডান দিকে যাচাই**, আর একটার সাথে আরেকটা জোড়া। {চারটা click} **Verification**: ঠিকভাবে বানাচ্ছি তো? **Validation**: ঠিক জিনিস বানালাম তো? জোড়াগুলো দেখো: **Requirements ↔ Acceptance Testing (UAT)**, **System Design ↔ System Testing**, **Architecture Design ↔ Integration Testing**, **Module Design ↔ Unit Testing**। মাঝখানে Coding। **QA involvement**: প্রতিটা design ধাপ চলার সময়ই QA ওই ধাপের test level-এর plan করে ফেলে, coding শেষ হওয়ার পর না।`,
+    text: `দুই নম্বর model, **V-Model**। **বাঁ দিকে বানানো, ডান দিকে check**, আর একটার সাথে আরেকটা জোড়া। {চারটা click} **Verification**: ঠিকভাবে বানাচ্ছি তো? **Validation**: ঠিক জিনিস বানালাম তো? জোড়াগুলো দেখো: **Requirements ↔ Acceptance Testing (UAT)**, **System Design ↔ System Testing**, **Architecture Design ↔ Integration Testing**, **Module Design ↔ Unit Testing**। মাঝখানে Coding। **QA involvement**: প্রতিটা design ধাপ চলার সময়ই QA ওই ধাপের test level-এর plan করে ফেলে, coding শেষ হওয়ার পর না।`,
   },
   {
     title: "Iterative & Incremental: small loops, growing product",
-    text: `তৃতীয় model, **Iterative & Incremental**। প্রতি loop-এ একটু একটু করে বানাও, test করো, feedback নাও। প্রতিটা loop-এ চারটা ধাপ: **Plan, Build, Test, Review**। {প্রতি click-এ একটা iteration} **Iteration ১** → Login যোগ হলো, product **৩৩%**। **Iteration ২** → Product list, **৬৬%**। **Iteration ৩** → Checkout, **১০০%**। **QA প্রতিটা iteration-এর ভেতরেই test করে**, আর প্রতিবার পুরোনো feature-ও আবার check করে, এটাই **Regression**। Early feedback পাওয়া যায়, তাই বদল করা সস্তা।`,
+    text: `তিন নম্বর model, **Iterative & Incremental**। প্রতি loop-এ একটু একটু করে বানাও, test করো, feedback নাও। প্রতিটা loop-এ চারটা ধাপ: **Plan, Build, Test, Review**। {প্রতি click-এ একটা iteration} **Iteration ১** → Login যোগ হলো, product **৩৩%**। **Iteration ২** → Product list, **৬৬%**। **Iteration ৩** → Checkout, **১০০%**। **QA প্রতিটা iteration-এর ভেতরেই test করে**, আর প্রতিবার পুরোনো feature-ও আবার check করে, এটাই **Regression**। Early feedback পাওয়া যায়, তাই বদল করতে খরচ কম।`,
   },
   {
     title: "SDLC Comparison Sheet",
@@ -35,6 +35,6 @@ export const script: ScriptSlide[] = [
   },
   {
     title: "Pick the model, find QA's place",
-    text: `Recap। **SDLC**: সব model-এ phase একই। **Waterfall**: সোজা লাইন, QA আসে শেষে। **V-Model**: প্রতি ধাপের সাথে একটা test। **Iterative**: ছোট loop, প্রতিবার test। মনে রাখো, **model বদলায়, QA-র দায়িত্ব বদলায় না**। শুধু বুঝতে হবে, কোন model-এ QA কখন ঢোকে।`,
+    text: `Recap। **SDLC**: সব model-এ phase একই। **Waterfall**: সোজা লাইন, QA আসে শেষে। **V-Model**: প্রতি ধাপের সাথে একটা test। **Iterative**: ছোট loop, প্রতিবার test। মনে রাখো, **model বদলায়, QA-র responsibility বদলায় না**। শুধু বুঝতে হবে, কোন model-এ QA কখন ঢোকে।`,
   },
 ];

@@ -5,11 +5,12 @@ import { meta as meta02 } from "./02_sdlc_models_waterfall_vmodel_iterative/meta
 import { meta as meta03 } from "./03_agile_scrum_qa_role_in_sprints/meta";
 import { meta as meta04 } from "./04_stlc_test_deliverables_basic_test_planning/meta";
 import { meta as meta05 } from "./05_testing_levels_box_approaches/meta";
+import { meta as meta06 } from "./06_testing_types_manual_vs_automation/meta";
 
 /**
  * List of all deck metadata loaded eagerly.
  */
-export const deckMetas: DeckMeta[] = [meta01, meta02, meta03, meta04, meta05];
+export const deckMetas: DeckMeta[] = [meta01, meta02, meta03, meta04, meta05, meta06];
 
 /**
  * Registry of dynamic importers for lazy loading decks.
@@ -24,6 +25,7 @@ export const deckRegistry: Record<
   "03_agile_scrum_qa_role_in_sprints": () => import("./03_agile_scrum_qa_role_in_sprints/deck"),
   "04_stlc_test_deliverables_basic_test_planning": () => import("./04_stlc_test_deliverables_basic_test_planning/deck"),
   "05_testing_levels_box_approaches": () => import("./05_testing_levels_box_approaches/deck"),
+  "06_testing_types_manual_vs_automation": () => import("./06_testing_types_manual_vs_automation/deck"),
 };
 
 /**
@@ -39,6 +41,7 @@ export const scriptRegistry: Record<
   "03_agile_scrum_qa_role_in_sprints": () => import("./03_agile_scrum_qa_role_in_sprints/script"),
   "04_stlc_test_deliverables_basic_test_planning": () => import("./04_stlc_test_deliverables_basic_test_planning/script"),
   "05_testing_levels_box_approaches": () => import("./05_testing_levels_box_approaches/script"),
+  "06_testing_types_manual_vs_automation": () => import("./06_testing_types_manual_vs_automation/script"),
 };
 
 export async function loadScript(slug: string): Promise<ScriptSlide[] | null> {

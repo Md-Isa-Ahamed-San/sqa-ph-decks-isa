@@ -18,6 +18,11 @@
 3. **Avoid heavy/bookish Bangla words:**
    - Avoid: `উন্নত সংস্করণ`, `ব্যবহৃত`, `সর্বোচ্চ`, `একাধিক`, `নির্দিষ্ট`, `অসুবিধা`, `সমাধান`, `পরিবর্তে`, `পরিমার্জনযোগ্য`, `অনিবন্ধিত`, `প্রত্যাশিত ফলাফল` (in spoken script).
    - Prefer: `updated version`, `use হয়`, `max / সবচেয়ে বেশি`, `একটার বেশি / অনেকগুলো`, `exact / fixed`, `problem / ঝামেলা`, `solution / fix`, `বদলে`, `Expected Result`.
+   - **Also avoid (added after the V06 review):** `প্রত্যাশিত`, `সিদ্ধান্ত`, `ঝুঁকি`, `যাচাই`, `সাধারণত`, `সংক্ষেপে`, `গুরুত্বপূর্ণ`, `পরিবর্তন`, `উদাহরণ`, `পদ্ধতি`, `ধারণা`, `অস্পষ্ট`, `পূরণ হওয়া`, `শর্ত`, `সীমা`, `সংজ্ঞা`, `বিচারবুদ্ধি`, `একঘেয়ে`, `হুবহু`, `পরিকল্পিত কৌতূহল`, `উঁচু স্তরের`, `নকল`, `দুর্বলতা`.
+   - **Prefer:** `expect`, `decision`, `risk`, `check`, `usually`, `short-এ`, `important`, `change`, `example`, `way / idea`, `clear না`, `মেলে / মিললে`, `condition`, `limit`, `meaning`, `judgment`, `বোরিং`, `একই steps, একই data`, `plan করে ঘুরে দেখা`, `high-level`, `fake`, `vulnerability`.
+   - **Ordinals:** say `5th / 6th` or `এক নম্বর / দুই নম্বর`, not `পঞ্চম / ষষ্ঠ / দ্বিতীয় / তৃতীয়`.
+   - **2–3 easy words beat 1 bookish word.** Example: not "stress মানে সীমার বেশি চাপ", but "stress মানে expect-এর চেয়ে অনেক বেশি user এলে app কতটা pressure নিতে পারে"।
+   - **Final check before locking a script:** read it aloud as if talking to a 15–16 year old. If a Bangla word would not be said in normal conversation, replace it.
 4. **Punctuation:** Use complete Bangla spelling and `।` at the end of Bangla sentences. Use `—` or `,` to mark natural breathing pauses for mic recording.
 
 ---
