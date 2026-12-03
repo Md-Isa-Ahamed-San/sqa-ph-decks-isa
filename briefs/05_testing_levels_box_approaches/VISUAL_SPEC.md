@@ -1,6 +1,6 @@
 # Visual Spec: V05 Testing Levels & Box Approaches (Step 4)
 
-Decision: **4 images needed (s01, s02, s04, s07)**, prompts in `IMAGE_PROMPTS.md`. The other 9 slides need none (coded). Build starts after the images exist.
+Decision: **5 images needed (s01, s02, s04, s06, s07)**, prompts in `IMAGE_PROMPTS.md`. The other 8 slides need none (coded). Build starts after the images exist.
 Colour code for Levels (use theme tokens only): Unit, Integration, System, Acceptance each get one fixed accent, reused on s02, s11.
 
 ---
@@ -30,9 +30,9 @@ CORE IDEA: whole app, like a real user
 VISUAL SPEC: coded. 4 lane cards inside a browser-frame outline; arrows draw (stroke animation) per step; card 4 ends with a lock icon.
 
 SLIDE 06: Acceptance
-NEEDS IMAGE: no (comparison)
+NEEDS IMAGE: yes (a story beat: the client tests it himself and asks for a change)
 CORE IDEA: "built right?" vs "the right thing?"
-VISUAL SPEC: coded. Two panels (QA / Client icons); step 3 shows the bug vs change request chips with different colours.
+VISUAL SPEC: d05_s06_1.png >=1280px. Step 1 label over Mim (top-left) "System test: ঠিকমতো বানানো হয়েছে?"; Step 2 label over the client (top-right) "UAT: এটাই কি চেয়েছিলাম?"; Step 3 bug vs change request vs sign-off chips in the bottom calm band, different colours.
 
 SLIDE 07: ৩টা Box
 NEEDS IMAGE: yes (three cubes)
@@ -71,6 +71,6 @@ VISUAL SPEC: coded. RecapGrid, cards fade in on autoplay. No next-video line.
 
 ---
 TABLE: slide to images
-s01, s02, s04, s07: 1 image each (d05_s01_1.png, d05_s02_1.png, d05_s04_1.png, d05_s07_1.png). Other 9 slides: 0.
+s01, s02, s04, s06, s07: 1 image each (d05_s01_1.png, d05_s02_1.png, d05_s04_1.png, d05_s06_1.png, d05_s07_1.png). Other 8 slides: 0.
 
 CONSISTENCY NOTE: attach public/slides/_style/anchor.png as the style reference for all four.

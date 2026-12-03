@@ -1,0 +1,49 @@
+import type { ScriptSlide } from "~/lib/script";
+
+// Locked script, source: briefs/09_writing_test_cases_template_priority_traceability/LOCKED_SCRIPT.md
+export const script: ScriptSlide[] = [
+  {
+    title: "Hook — Writing Professional Test Cases",
+    text: 'ধরুন, **Farhan** বাসা থেকে বের হওয়ার আগে ছোট ভাইয়ের জন্য Biryani-র একটা নোট লিখে গেল: "চাল, মাংস, মশলা দিয়ে ভালো করে রান্না কোরো।" বিকেলে এসে দেখে, লবণ বেশি আর চাল আধাসিদ্ধ! কেন এমন হলো? কারণ কতটুকু মশলা দিতে হবে, আগে কী রেডি রাখতে হবে, কোনটার পর কোনটা দেবে, আর ঠিকঠাক হলে দেখতে কেমন হবে—এর কিছুই নোটে লেখা ছিল না। এবার আসল গল্পে আসি। আজ Farhan একজন Junior QA। তার Senior ছুটিতে যাচ্ছে, আর Farhan-কে দিয়ে গেছে **Login** আর **Registration** test করার কাজ। আজ আমরা দেখব, একটা exact recipe card-এর মতো professional **Test Case** কীভাবে লিখতে হয়। সাথে শিখব **Positive** আর **Negative**-এর তফাৎ, **Priority**, **Maintenance**, আর **Traceability Matrix** বা **RTM**।',
+  },
+  {
+    title: "Professional Test Case-এর ৩টা Zone",
+    text: 'তাহলে একটা professional Test Case-এর ভেতরে আসলে কী কী থাকে? {click} ধরুন, Farhan শুধু এক লাইনে লিখে রাখল "Login ঠিক আছে"। পরদিন অন্য কোনো QA এটা হাতে পেলে বুঝতেই পারবে না কোন email দেবে, বা কী দেখলে Pass বলবে। মানে এই Test Case দিয়ে আর কারো কোনো কাজ হবে না। {click} তাই একটা standard Test Case-এ তিনটা clear zone থাকে। এক নম্বর হলো **Identity**—ID, Req ID, Title, Type আর Priority। দুই নম্বর হলো **Setup ও Execution**—Preconditions, Test Data আর Steps। তিন নম্বর হলো **Verification**—Expected Result। একটা জিনিস খেয়াল করবেন, Test Case লেখার সময় **Actual Result** আর **Pass/Fail** কিন্তু ফাঁকা থাকে। কারণ ওগুলো আমরা জানতে পারব app চালানোর পরে, তখনই ভরব।',
+  },
+  {
+    title: "৬টা Essential Attribute (TC-LOG-03)",
+    text: 'এবার একটা standard Test Case-এর ৬টা **essential attribute** হাতে-কলমে দেখা যাক। Example হিসেবে নিচ্ছি আমাদের Login lockout-এর `TC-LOG-03`। {click} এক হলো `ID`, মানে `TC-LOG-03`। দুই হলো `Title`: "Verify account locks for 15 minutes after 5 failed login attempts।" Title পড়েই যেন বোঝা যায় কী check হচ্ছে। {click} তিন হলো `Preconditions`: `rahim@test.com` আগে থেকেই registered, active, আর logged out। মনে রাখবেন, Precondition হলো শুরুর state, এটা কোনো Step না। এটাকে Step-এ লিখে ফেললে Steps অকারণে লম্বা আর গোলমেলে হয়ে যায়। চার হলো `Test Data`: exact values—`rahim@test.com` আর `Wrong@123`, পাঁচবার। Exact data না দিলে একেকজন একেক data দেবে, আর result-ও মিলবে না। {click} পাঁচ হলো `Steps`: `/login` খুলে email আর `Wrong@123` পাঁচবার submit করা। ছয় হলো `Expected Result`: 5th চেষ্টায় login block হবে, আর exact message আসবে "Account locked. Try again in 15 minutes."। এই ৬টা field Junior QA interview-তে প্রায়ই জিজ্ঞেস করে, তাই এগুলো ভালোভাবে চিনে রাখুন।',
+  },
+  {
+    title: "Positive বনাম Negative Test Case",
+    text: 'একটা feature test করার সময় শুধু সব ঠিক থাকলে কী হয়, সেটা লিখলেই কিন্তু হবে না। কারণ real user ভুলও করে। তাই QA দুই ধরনের Test Case লেখে। {click} এক হলো **Positive Test Case**, যাকে Happy Path-ও বলে। এখানে valid input দিয়ে check করা হয়—যেমন `rahim@test.com` আর `Pass@123` দিলে user `/dashboard`-এ যাবে, আর `"Welcome, Rahim"` দেখাবে। {click} আরেকটা হলো **Negative Test Case**। এখানে ইচ্ছা করে ভুল বা invalid input দিয়ে আমরা দেখি app ঠিকমতো আটকায় কি না—যেমন `Wrong@123` দিলে user `/login`-এই থাকবে, আর `"Invalid email or password"` দেখাবে। এই কথাটা ভালো করে মনে রাখবেন, কারণ Junior QA interview-তে প্রায়ই আসে: Negative Test Case-এ expected error message দেখালে status কিন্তু **PASS**, Fail না! কারণ app ঠিক সেটাই করেছে, যেটা আমরা expect করেছিলাম।',
+  },
+  {
+    title: "Clean Test Case লেখার ৪টা Best Practice",
+    text: 'Test Case-গুলো clean আর repeatable রাখার জন্য চারটা best practice আছে। এগুলো না মানলে কী ঝামেলা হয়, সেটাও সাথে দেখে নিই। {click} এক নম্বর হলো **Atomic**। একটা Test Case-এ একটাই goal থাকবে। ধরুন, valid login আর wrong password একই Test Case-এ মিশিয়ে দিলেন। এখন fail করলে বুঝবেন কীভাবে, কোন অংশটা fail করল? {click} দুই নম্বর হলো **Independent**। প্রতিটা Test Case যেন আরেকটার ওপর depend না করে একা চলতে পারে। না হলে একটা Test Case fail করলে, যেগুলো এর ওপর depend করে সেগুলোও অকারণে fail দেখাবে। {click} তিন নম্বর হলো **Clear & Repeatable**। Steps-এ `Open`, `Enter`, `Click`-এর মতো clear verb আর exact test data লিখবেন, যাতে যেকোনো QA চালালে একই result পায়। {click} চার নম্বর হলো **No Fragile UI Details**। "নিচের ডানদিকের নীল বাটন"—এভাবে লিখবেন না, কারণ design একটু বদলালেই এই লেখা আর মিলবে না। সোজা লিখুন, "Click the Login button"।',
+  },
+  {
+    title: "Priority ঠিক করা: Impact × Likelihood",
+    text: "এবার ধরুন, release-এর আগে হাতে সময় আছে মাত্র এক ঘণ্টা, সব Test Case চালানোর সময় নেই। তখন কোনটা আগে চালাবেন? এর উত্তর হলো **Priority**। আর Priority ঠিক হয় **Business Impact × Likelihood** দিয়ে—মানে ভাঙলে কত বড় ক্ষতি, আর ভাঙার chance কতটা। {click} সবার উপরে **P0 (Critical)**: High Impact + High Likelihood। যেমন Valid Login (`TC-LOG-01`) আর New Registration (`TC-REG-01`)। এগুলো ভাঙলে কেউ app-এ ঢুকতেই পারবে না, তাই এগুলো সবার আগে। {click} তারপর **P1 (High)**: High Impact, মানে কম ঘটলেও ঘটলে বড় ক্ষতি। যেমন Wrong Password, 5-Attempt Lockout, আর Duplicate Email। {click} এরপর **P2 (Medium)**: যেমন weak password `1234`-এর validation। {click} আর সবশেষে **P3 (Low)**: Placeholder বা ছোটখাটো alignment polish। Interview-এর জন্য একটা কথা মাথায় রাখবেন: সব Test Case-কে **P0** বানালে আসলে কোনোটাই আর **P0** থাকে না! কারণ তখন কোনটা আগে চালাবেন, সেটা আর আলাদা করা যায় না।",
+  },
+  {
+    title: "Test Case Maintenance: Suite-কে Alive রাখা",
+    text: "এবার একটা ভুলের কথা বলি, যেটা নতুন QA-রা প্রায়ই করে। অনেকে ভাবে, Test Case একবার লিখে ফেললেই কাজ শেষ। আসলে তা না। Test Case হলো একটা **living document**—মানে Product বদলালে Test Case-ও বদলাতে হয়। আর এই বদলানোর কাজটা তিন রকম। {click} এক নম্বর হলো **Update**। ধরুন, আগে Login-এ 5 বার ভুল password দিলে account lock হতো, এখন নিয়ম বদলে 3 বার করা হলো। তাহলে `TC-LOG-03`-এর Title, Test Data আর Steps-ও update করতে হবে। না করলে কী হবে? App ঠিকঠাক কাজ করলেও Test Case fail দেখাবে, আর আমরা ভুল bug report করে বসব। {click} দুই নম্বর হলো **Add**। App-এ নতুন কোনো Feature এলে, সেটা check করার জন্য নতুন Test Case লাগবে। আবার ধরুন, production-এ একটা bug ধরা পড়ল—email-এর শেষে একটা space থাকলে login হচ্ছে না। এই bug-এর জন্যও একটা নতুন Test Case লিখে রাখতে হবে, যাতে পরের release-এ একই bug আবার ফিরে না আসে। {click} তিন নম্বর হলো **Retire বা Archive**। কোনো Feature যদি app থেকে বাদ দেওয়া হয়, তার Test Case-গুলো একেবারে delete করবেন না, `Archived` mark করে রেখে দিন। কারণ পরে কেউ জানতে চাইলে, আগে কী test করা হয়েছিল সেই history-টা আপনার কাছে থাকবে।",
+  },
+  {
+    title: "Requirements Traceability Matrix (RTM)",
+    text: "এখন আপনার মনে প্রশ্ন আসতেই পারে: Requirement বদলালে ২০০টা Test Case-এর মধ্যে ঠিক কোনটা update করতে হবে, সেটা ২ সেকেন্ডে বুঝব কীভাবে? একটা একটা করে খুঁজতে গেলে তো অনেক সময় চলে যাবে। এর উত্তর হলো **Requirements Traceability Matrix** বা **RTM**। {click} এক নম্বর হলো **Forward Traceability** (`REQ → TC`)। এখানে প্রতিটা Requirement-এর পাশে তার Scenario আর Test Case ID বসানো থাকে—যেমন `REQ-REG-01` থেকে `TC-REG-01, 02, 03`। এতে এক নজরেই বোঝা যায়, কোনো requirement test ছাড়া বাকি পড়ে নেই। {click} দুই নম্বর হলো **Backward Traceability** (`TC → REQ`)। এটা উল্টো দিক থেকে check করে—এমন কোনো orphan বা অকারণ Test Case আছে কি না, যেটা কোনো Requirement-এর সাথে যুক্ত না। এমন Test Case থাকলে শুধু শুধু সময় নষ্ট হয়। {click} আর তিন নম্বর হলো **Bidirectional Impact**। খেয়াল করবেন, `REQ-LOG-02` বদলালে RTM-এ শুধু filter করলেই সাথে সাথে দেখা যাবে, update করতে হবে শুধু `TC-LOG-03`।",
+  },
+  {
+    title: "Walkthrough 1 — User Registration Test Cases",
+    text: 'চলুন এবার Farhan-এর সাথে Google Sheets-এর standard template-এ **User Registration**-এর ৩টা Test Case হাতে-কলমে লিখে ফেলি। তিনটাই আসছে `REQ-REG-01` থেকে। {click} এক নম্বর, `TC-REG-01` (Positive, **P0**)। Precondition হলো, `karim@test.com` একজন নতুন user। Data হলো `Karim`, `karim@test.com`, `Strong@123`। Expected Result: `"Registration successful"` দেখাবে, আর user `/login`-এ চলে যাবে। {click} দুই নম্বর, `TC-REG-02` (Negative, **P1**)। এখানে আগে থেকেই আছে এমন duplicate email `rahim@test.com` দিলে signup block হবে, আর `"Email already registered"` দেখাবে। খেয়াল করবেন, এই error দেখানো মানেই Test Case-টা **PASS**। {click} তিন নম্বর, `TC-REG-03` (Negative, **P2**)। Weak password `1234` দিলে app আটকে দেবে, আর দেখাবে `"Password must be at least 8 characters"`।',
+  },
+  {
+    title: "Walkthrough 2 — User Login Test Cases ও Live RTM Check",
+    text: 'এবার একই Google Sheets-এ **User Login**-এর ৩টা Test Case সাজাব, যেগুলো আসছে `REQ-LOG-01` আর `REQ-LOG-02` থেকে। {click} শুরুতে `TC-LOG-01` (Positive, **P0**): `rahim@test.com` আর `Pass@123` দিলে user `/dashboard`-এ যাবে, আর `"Welcome, Rahim"` দেখাবে। {click} তারপর `TC-LOG-02` (Negative, **P1**): ভুল password `Wrong@123` দিলে user `/login`-এই থাকবে, আর `"Invalid email or password"` দেখাবে। {click} আর `TC-LOG-03` (Negative, **P1**): `Wrong@123` পাঁচবার দিলে, 5th চেষ্টায় account 15 মিনিটের জন্য lock হয়ে যাবে। {click} এবার নিচের **RTM audit**-টা দেখুন। ৩টার ৩টা Requirement-ই **100% covered**। Test Case আছে ২টা Positive আর ৪টা Negative, আর Priority-তে ২টা P0, ৩টা P1, ১টা P2। মানে কোনো Requirement বাদ পড়েনি, আর suite-টা একদম balanced!',
+  },
+  {
+    title: "ঝালাই (Recap)",
+    text: "চলুন, আজকের পুরো lesson-টা একবার ঝালাই করে নিই। Farhan-এর recipe card থেকে চারটা কথা মনে রাখবেন। এক, **6-Attribute Blueprint**—ID, Title, Preconditions, Test Data, Steps, আর measurable Expected Result না থাকলে Test Case repeatable হয় না, কারণ অন্য কেউ চালালে একই result পাবে না। দুই, **Negative Error = PASS**—ভুল input দিলে app ঠিকঠাক বাধা দিয়ে expected error দেখালে status হয় Pass। আর সব Test Case Atomic ও Independent রাখবেন, যাতে fail হলে কারণটা সহজে ধরা যায়। তিন, **Priority = Impact × Likelihood**—আগে P0, তারপর P1, P2, P3। সবাইকে P0 দিয়ে দেবেন না, তাহলে কোনটা আসলেই আগে চালাতে হবে সেটা আলাদা করা যাবে না। চার, **Living Suite + RTM**—নিয়ম বদলালে Add, Update, Archive করবেন, আর RTM দিয়ে 100% coverage check করবেন, সাথে ২ সেকেন্ডে impact খুঁজে বের করবেন।",
+  },
+];

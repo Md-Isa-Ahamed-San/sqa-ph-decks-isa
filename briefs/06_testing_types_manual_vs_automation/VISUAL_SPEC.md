@@ -1,6 +1,6 @@
 # Visual Spec: V06 Testing Types & Manual vs Automation (Step 4)
 
-Decision: **2 images needed (s01, s07)**, prompts in `IMAGE_PROMPTS.md`. The other 9 slides need none (coded). Build starts after the images exist in `public/slides/06_testing_types_manual_vs_automation/`.
+Decision: **3 images needed (s01, s06, s07)**, prompts in `IMAGE_PROMPTS.md`. The other 8 slides need none (coded). Build starts after the images exist in `public/slides/06_testing_types_manual_vs_automation/`.
 Colour code (theme tokens only): Functional = one accent, Non-functional = a second, reused on s02, s03, s11. Automate and Manual tags on s08 use two fixed accents.
 Mobile-fill: all content blocks ≥ 80% of the free area (AGENTS rule 17); the images are ≥ 1280px wide (rule 18).
 
@@ -31,9 +31,9 @@ CORE IDEA: bug → fix → retest → regression, in that order
 VISUAL SPEC: coded. 4 lane cards with arrows that draw (stroke animation); card 3 and 4 use two different accents; one card per step.
 
 SLIDE 06: Exploratory
-NEEDS IMAGE: no (three cards)
+NEEDS IMAGE: yes (students should see "planned exploring", not random clicking)
 CORE IDEA: charter + time box + notes
-VISUAL SPEC: coded. ThreeColumn, Lucide target / timer / notebook-pen; the two example chips (trailing space, uppercase) fade in with step 3.
+VISUAL SPEC: d06_s06_1.png >=1280px. Step 1 "Charter" label over the card taped on the monitor (top); Step 2 "Time box" label beside the sand timer (right); Step 3 "Notes" label under the notebook (bottom) + the two example chips (trailing space, uppercase).
 
 SLIDE 07: Manual vs Automation
 NEEDS IMAGE: yes (eye on screen vs conveyor)
@@ -62,6 +62,6 @@ VISUAL SPEC: coded. RecapGrid, 4 cards fade in on autoplay, punchline "Level ব
 
 ---
 TABLE: slide to images
-s01, s07: 1 image each (d06_s01_1.png, d06_s07_1.png). Other 9 slides: 0.
+s01, s06, s07: 1 image each (d06_s01_1.png, d06_s06_1.png, d06_s07_1.png). Other 8 slides: 0.
 
 CONSISTENCY NOTE: attach public/slides/_style/anchor.png as the style reference for both.

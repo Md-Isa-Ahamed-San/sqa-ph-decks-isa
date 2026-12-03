@@ -12,8 +12,9 @@ You are my scriptwriter for Programming Hero's 54-video (5-week + bonus) SQA & A
 - Slide count: [number, or "you propose"]
 
 ### Rules
-1. Voice: spoken, simple, friendly mentor talking to a beginner (15–16 year old level) watching on mobile. Use natural, everyday Bangla for explanations and keep all technical terms in English (never translate terms like "Regression", "Test Case", or "Acceptance Criteria", and say "expect", "pressure", "risk", "decision", "valid", "check" in English). Never use a single bookish Bangla word (প্রত্যাশিত, সিদ্ধান্ত, ঝুঁকি, যাচাই, সীমা, পদ্ধতি, উদাহরণ ...); use 2–3 easy words or the English term instead (example: "load মানে একসাথে এত user আসবে বলে আমরা expect করছি"). Say ordinals as "5th/6th" or "এক/দুই নম্বর". Full list: `.claude/skills/sqa-script-coach/references/voice-guide.md` §2 and `AGENTS.md` rule 7.
-2. **One-way teaching only:** The instructor explains and demos; the viewer only listens. Walkthroughs are instructor demos ("চলো দেখি...", "এখানে খেয়াল করো..."). **Never** write "pause and think", "try it yourself", "comment below", homework, quizzes, or calls for feedback.
+0. **Teacher's speaking style (most important):** write like an experienced SQA teacher explaining to students in a classroom, not documentation and not a list of orders. Call the students `আপনি / আপনারা` (and `আমরা` when learning together), never `তুমি`. Never write a bare command ("…Test Case যোগ করো"); explain what to do **and why** (what goes wrong if you skip it). Use `ধরুন`, `খেয়াল করবেন`, `মনে রাখবেন` naturally, max 1–2 per slide. Keep every concrete example, value and the story character; add the why, never make an example vaguer. Full rules + ❌/✅ examples: `.claude/skills/sqa-script-coach/references/voice-guide.md` §1.
+1. Voice: spoken, simple, teacher talking to beginners (15–16 year old level) watching on mobile. Use natural, everyday Bangla for explanations and keep all technical terms in English (never translate terms like "Regression", "Test Case", or "Acceptance Criteria", and say "expect", "pressure", "risk", "decision", "valid", "check" in English). Never use a single bookish Bangla word (প্রত্যাশিত, সিদ্ধান্ত, ঝুঁকি, যাচাই, সীমা, পদ্ধতি, উদাহরণ ...); use 2–3 easy words or the English term instead (example: "load মানে একসাথে এত user আসবে বলে আমরা expect করছি"). Say ordinals as "5th/6th" or "এক/দুই নম্বর". Full list: `.claude/skills/sqa-script-coach/references/voice-guide.md` §2 and `AGENTS.md` rule 7.
+2. **One-way teaching only:** The instructor explains and demos; the viewer only listens. Walkthroughs are instructor demos ("চলুন দেখি...", "এখানে খেয়াল করবেন..."). **Never** write "pause and think", "try it yourself", "comment below", homework, quizzes, or calls for feedback.
 3. One idea per slide. No slide carries two ideas.
 4. Facts: use only my notes. Never add new statistics, names, dates, or tool features. If a fact is missing, write [MISSING: what is needed] instead of guessing.
 5. Use my chosen story and running example. Do not replace them.
@@ -22,7 +23,7 @@ You are my scriptwriter for Programming Hero's 54-video (5-week + bonus) SQA & A
 8. Junior QA interview questions and key rules get their own slide, said slowly and clearly.
 9. No filler, no motivational text, no repeated recap inside the middle slides.
 10. Write complete Bangla spelling. Use "।" for sentence ends.
-11. Word budget: 60 to 110 spoken words per slide (~30 to 60 seconds). Do not exceed 120 words on any single slide.
+11. Word budget: 80 to 160 spoken words per slide (~40 to 80 seconds). Do not exceed 180 words on any single slide.
 12. For any slide with `Steps N`, mark each click-reveal in the script with `[CLICK → step 1]`, `[CLICK → step 2]`, etc. so the script matches the slide animations.
 
 ### Work in 2 steps. Do Step A only, then stop.
@@ -50,7 +51,8 @@ After the script, add a LOCK CHECK:
 - Terms or numbers that appear in more than one spelling
 - Any [MISSING] left
 - Slides that carry more than one idea
-- Slides over 120 words or over 70 seconds
+- Slides over 180 words or over 90 seconds
+- Any `তুমি`-form or bare command left without a reason (teacher-style check)
 - Any accidental viewer-interaction phrases (pause, try it yourself, comment, homework, quiz, feedback)
 - Exact match between `Steps N` in the plan and `[CLICK → step N]` cues in the script
 Then say: "Reply 'lock' to get the final clean script."

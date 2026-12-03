@@ -1,0 +1,29 @@
+s1
+ধরো, বন্ধুদের নিয়ে Nadia Cox's Bazar trip-এ যাচ্ছে। বের হওয়ার আগেই সে প্রতি রাস্তার মোড়ে কোথায় বাঁয়ে ঘুরবে তা লিখতে বসেনি—আগে একটা ছোট্ট Trip Checklist বানিয়েছে: Bus ticket, Hotel check-in, Sea beach, Return bus। আগে ঠিক করছে কী কী জায়গায় যাবে; exact GPS steps ঠিক করবে পরে। Software testing-এও ঠিক এটাই হয়। আজ Nadia একজন Junior QA, আর তার হাতে এসেছে E-Commerce Checkout feature। আজ আমরা শিখব Test Scenario কী, Test Case-এর সাথে এর তফাৎ, requirement থেকে Scenario বের করার উপায়, আর কীভাবে বানাব একটা Test Scenario Matrix।
+
+s2
+তাহলে Test Scenario আসলে কী? [CLICK → step 1] একটা feature-এ user কী কী কাজ করতে পারে, তার প্রতিটা high-level আইডিয়া এক লাইনে লিখে রাখাই হলো Test Scenario। এটা উত্তর দেয় একটা প্রশ্নের: What to test—মানে কী test করব। ISTQB-তে এগুলোকে Test Condition বা user flow-ও বলা হয়। এখানে exact click steps এখনো লিখি না। [CLICK → step 2] কিন্তু আগে Scenario বানানো দরকার কেন? সোজা ৫০টা Test Case লিখতে বসলে বড় ছবি হারায় আর জরুরি flow বাদ পড়ে। আগে ১০ মিনিটে Scenario map বানালে PO আর QA Lead এক নজরে পুরো coverage দেখে নিতে পারে।
+
+s3
+এখানেই beginners-রা সবচেয়ে বেশি confuse হয়—Test Scenario আর Test Case কি এক? একদম না! [CLICK → step 1] Test Scenario হলো Trip-এর map—এটা বলে What to test। মাত্র এক লাইন, আসে Requirement বা User Story থেকে, আর লিখতে কম সময় লাগে। [CLICK → step 2] আর Test Case হলো turn-by-turn GPS—এটা বলে How to test। এর ভেতরে থাকে preconditions, exact test data, step-by-step actions, আর expected result। এই কথাটা ভালো করে মনে রাখো, কারণ Junior QA interview-তে প্রায়ই জিজ্ঞেস করে—Test Scenario আর Test Case-এর তফাৎ কী? সহজ উত্তর: Scenario বলে What to test, Test Case বলে How to test।
+
+s4
+আরেকটা বড় ভুল অনেকেই করে—তারা ভাবে ১টা Test Scenario মানেই ১টা Test Case। না, এই সম্পর্কটা হলো 1-to-Many! আমাদের Checkout-এর একটা Scenario দেখো: "Verify discount coupon on Checkout"। এটা থেকেই দেখো তিনটা Test Case বের হচ্ছে। [CLICK → step 1] এক নম্বর, Positive case: ১,২০০ টাকার Wireless Mouse-এ SAVE10 দিলে ১০% কমে total হবে ১,০৮০ টাকা। [CLICK → step 2] দুই নম্বর, Negative case: EXPIRED50 দিলে error দেখাবে, total ১,২০০ টাকাই থাকবে। [CLICK → step 3] তিন নম্বর: Coupon box ফাঁকা রেখে Apply click করলে validation message দেখাবে। এভাবেই একটা Scenario ভেঙে অনেক Test Case হয়।
+
+s5
+এবার প্রশ্ন হলো, Nadia হাতে Checkout-এর requirement পেয়েছে—সেখান থেকে Test Scenarios বের করবে কীভাবে? এলোমেলো guess না করে QA চারটা সহজ step follow করে। [CLICK → step 1] এক নম্বর, Split Sub-Areas—পুরো Checkout-কে ছোট অংশে ভাগ করো: Cart, Coupon, Shipping, আর Payment। [CLICK → step 2] দুই নম্বর, Mark Rules—প্রতিটা requirement-এ user action আর business rule দাগ দাও, যেমন ১০% discount বা required fields। [CLICK → step 3] তিন নম্বর, Write Scenarios—প্রতিটা rule থেকে অন্তত একটা Happy Path আর একটা Negative scenario লেখো। [CLICK → step 4] চার নম্বর, Tag Req ID—প্রতিটার পাশে REQ-01 বা REQ-02 জুড়ে দাও, যাতে কোনো requirement বাদ না পড়ে।
+
+s6
+কিন্তু শুধু সব ঠিক থাকলে কী হবে, সেটা লিখলেই কি ভালো QA হওয়া যায়? না! Nadia প্রতিটা feature-কে চারটা lens দিয়ে দেখে। [CLICK → step 1] Positive বা Happy Path: valid coupon SAVE10 দিলে total কমে ১,০৮০ টাকা হয় কি না। [CLICK → step 2] Negative: EXPIRED50, ফাঁকা address, বা declined card দিলে crash না করে ঠিক error দেখায় কি না। মনে রাখো, Negative-এ expected error দেখানো মানে Pass! [CLICK → step 3] Edge: Place Order বাটনে দ্রুত দুবার click করলে যেন দুটো duplicate order না হয়। [CLICK → step 4] End-to-End: rahim@test.com Cart থেকে SAVE10, Dhaka address, COD হয়ে order #ORD-1042 আর Cart empty—পুরো journey একসাথে ঠিক চলে কি না।
+
+s7
+Scenario লেখার সময় আরেকটা জিনিস খুব খেয়াল রাখতে হয়—সাইজ ঠিক আছে কি না। একে বলে Granularity। [CLICK → step 1] খুব বড় বা Too Broad: ধরো কেউ লিখল "Verify Checkout works"। এটা পড়ে বোঝাই যায় না Coupon, Address, নাকি Card decline আদৌ test হবে! [CLICK → step 2] আবার খুব ছোট বা Too Tiny: "Verify typing SAVE10 shows capital letters"। এটা Test Case-এর detail, Scenario না। [CLICK → step 3] ঠিক সাইজ বা Just Right: "TS-CHK-03: Verify applying a valid coupon reduces order total।" মনে রাখো তিনটা clean rule: Verify দিয়ে শুরু, এক লাইনে একটাই rule, আর consistent ID যেমন TS-CHK-01।
+
+s8
+চলো এবার Nadia-র সাথে হাতে-কলমে E-Commerce Checkout-এর sample requirement US-201 থেকে Scenarios বের করি। আমাদের হাতে চারটা requirement আছে। [CLICK → step 1] REQ-01 হলো Cart—item, quantity, auto-updated total দেখাবে, আর empty cart-এ checkout block করবে। এখান থেকে বের হলো দুটো Scenario: TS-CHK-01 আর TS-CHK-02। [CLICK → step 2] REQ-02 হলো Coupon—SAVE10 দিলে ১০% off, EXPIRED50 দিলে error। এখান থেকে দুটো: TS-CHK-03 আর TS-CHK-04। [CLICK → step 3] REQ-03 হলো Shipping—address আর phone number 01711-000000 required। এখান থেকে TS-CHK-05। [CLICK → step 4] REQ-04 হলো Payment—COD বা Card-এ order #ORD-1042 ও Cart empty, আর declined card-এ error। এখান থেকে তিনটা: TS-CHK-06, 07, আর double-click-এর 08।
+
+s9
+এখন এই ৮টা Scenario-কে Nadia সাজাবে একটা Test Scenario Matrix-এ। Matrix-এ থাকে ৬টা মূল column: Scenario ID, Req ID, Sub-Area, Test Scenario, Type, আর Priority। [CLICK → step 1] প্রথমে Cart-এ TS-CHK-01 হলো Positive আর P0, আর empty cart TS-CHK-02 হলো Negative ও P1। [CLICK → step 2] এরপর Coupon-এ TS-CHK-03 Positive আর TS-CHK-04 Negative—দুটোই P1। [CLICK → step 3] Shipping-এ missing address বা phone block করা TS-CHK-05 হলো Negative আর P0। [CLICK → step 4] শেষে Payment-এ TS-CHK-06 E2E আর declined card TS-CHK-07 হলো P0, আর double-click TS-CHK-08 হলো Edge ও P1। দেখো, চারটার চারটা Req ID cover হয়েছে, আর সবাইকে P0 দিইনি! Interview-তে Checkout Scenario চাইলে এই mix-টাই বলে দিও।
+
+s10
+চলো একবার ঝালাই করি। আজ Nadia-র Checkout journey থেকে চারটা মূল কথা শিখলাম। এক, Map First—Test Case-এর আগে এক-লাইনের Test Scenario বানিয়ে What to test ঠিক করে নাও। দুই, 1-to-Many—Scenario বলে What, Test Case বলে How; একটা Scenario ভেঙে অনেক Test Case তৈরি হয়। তিন, 4 Lenses—শুধু Happy Path না, Positive, Negative, Edge, আর End-to-End চার দিক থেকেই ভাবো। চার, Matrix হলো Coverage-এর প্রমাণ—Scenario ID, Req ID, Sub-Area, Type, আর Priority এক টেবিলে রাখলে কোনো বড় path আর বাদ পড়ে না।

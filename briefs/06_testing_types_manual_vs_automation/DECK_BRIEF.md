@@ -68,7 +68,7 @@
 - **Title:** Exploratory = <span class="hl">plan করে ঘুরে দেখা</span>
 - **Subtitle (BN):** এলোমেলো click না
 - **Content:** 3 cards: Charter (এক লাইনের লক্ষ্য) · Time box (৩০ মিনিট) · Notes (কী করলাম, কী দেখলাম). Chips: email-এ শেষে space · বড় হাতের email → requirement-এ না থাকলে question
-- **Visual:** coded; Lucide target / timer / notebook-pen
+- **Visual:** image d06_s06_1 (Mim exploring the Login with a charter card on her monitor, a sand timer and an open notes notebook); Charter / Time box / Notes labels and example chips as overlays
 - **Form check:** shape=equal independent items; form=cards; why=three required parts, no order
 - **Steps:** 3
 

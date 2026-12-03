@@ -12,24 +12,22 @@ import {
   MessageSquare,
   Palette,
   Hash,
+  ScrollText,
 } from "lucide-react";
+import { ScriptPanel, SCRIPT_PANEL_WIDTH } from "./ScriptPanel";
 import type { Deck } from "~/lib/types";
 import { getSlideStepCount } from "~/lib/types";
 import { DeckStage } from "../stage/DeckStage";
 import { StepProvider } from "./StepContext";
 import { SlideRenderer } from "./SlideRenderer";
-import { ThemeProvider, useTheme } from "./ThemeContext";
+import { useTheme } from "./ThemeContext";
 
 interface DeckViewerProps {
   deck: Deck;
 }
 
 export function DeckViewer({ deck }: DeckViewerProps) {
-  return (
-    <ThemeProvider>
-      <DeckViewerContent deck={deck} />
-    </ThemeProvider>
-  );
+  return <DeckViewerContent deck={deck} />;
 }
 
 function DeckViewerContent({ deck }: { deck: Deck }) {
@@ -69,6 +67,25 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
   const [showNotes, setShowNotes] = useState<boolean>(false);
   const [showJumpModal, setShowJumpModal] = useState<boolean>(false);
   const [jumpInputValue, setJumpInputValue] = useState<string>("");
+  const [showScript, setShowScript] = useState<boolean>(false);
+
+  // Remember the script panel between visits (read after mount to avoid hydration mismatch)
+  useEffect(() => {
+    try {
+      setShowScript(localStorage.getItem("deck-show-script") === "1");
+    } catch {}
+  }, []);
+
+  const toggleScript = useCallback(() => {
+    setShowScript((v) => {
+      try {
+        localStorage.setItem("deck-show-script", v ? "0" : "1");
+      } catch {}
+      return !v;
+    });
+  }, []);
+
+  const scriptVisible = showScript && !isFullscreen && !isExportParam;
   // Sync slide change to URL (?slide=N)
   const syncUrl = useCallback((slideIdx: number) => {
     const slideNum = slideIdx + 1;
@@ -225,6 +242,11 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
           e.preventDefault();
           setShowNotes((v) => !v);
           break;
+        case "s":
+        case "S":
+          e.preventDefault();
+          toggleScript();
+          break;
         case "g":
         case "G":
           e.preventDefault();
@@ -243,6 +265,7 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
     prev,
     goToSlide,
     toggleFullscreen,
+    toggleScript,
     currentSlideIndex,
     totalSlides,
   ]);
@@ -268,7 +291,7 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
       totalSteps={totalSteps}
       isExport={isExportParam}
     >
-      <DeckStage isFullscreen={isFullscreen}>
+      <DeckStage isFullscreen={isFullscreen} reserveRight={scriptVisible ? SCRIPT_PANEL_WIDTH : 0}>
         {/* Render all slides - NEVER display: none. Switching via opacity / visibility / pointer-events */}
         {deck.slides.map((slide, index) => {
           const isActive = index === currentSlideIndex;
@@ -419,6 +442,18 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
           <Hash className="h-4 w-4" />
         </button>
 
+        <button
+          onClick={toggleScript}
+          className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
+            showScript
+              ? "bg-ph-purple text-white"
+              : "text-slate-400 hover:bg-white/10 hover:text-white"
+          }`}
+          title="Script Panel (S)"
+        >
+          <ScrollText className="h-4 w-4" />
+        </button>
+
         {currentSlide?.notes && (
           <button
             onClick={() => setShowNotes((v) => !v)}
@@ -492,6 +527,16 @@ function DeckViewerContent({ deck }: { deck: Deck }) {
             </div>
           </form>
         </div>
+      )}
+
+      {scriptVisible && (
+        <ScriptPanel
+          slug={deck.meta.slug}
+          slideIndex={currentSlideIndex}
+          totalSlides={totalSlides}
+          part={currentStep - slideInitialStep}
+          expectedParts={totalSteps - slideInitialStep + 1}
+        />
       )}
 
       {/* Speaker Notes Overlay Drawer */}

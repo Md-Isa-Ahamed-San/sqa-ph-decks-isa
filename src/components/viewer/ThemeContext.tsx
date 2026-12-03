@@ -1,7 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 export type PresentationTheme =
   | "ph-royal-purple"
@@ -23,7 +22,11 @@ export interface ThemeOption {
   accent: string;
   bg: string;
   qc: string;
+  isLight?: boolean;
 }
+
+export const THEME_STORAGE_KEY = "qa-deck-theme";
+export const DEFAULT_THEME: PresentationTheme = "ph-royal-purple";
 
 export const THEME_OPTIONS: ThemeOption[] = [
   {
@@ -68,6 +71,7 @@ export const THEME_OPTIONS: ThemeOption[] = [
     accent: "#4F46E5",
     bg: "#F8FAFC",
     qc: "#0891B2",
+    isLight: true,
   },
   {
     id: "solarized-light",
@@ -75,6 +79,7 @@ export const THEME_OPTIONS: ThemeOption[] = [
     accent: "#268BD2",
     bg: "#FDF6E3",
     qc: "#2AA198",
+    isLight: true,
   },
   {
     id: "dim-slate",
@@ -106,8 +111,24 @@ export const THEME_OPTIONS: ThemeOption[] = [
   },
 ];
 
+const VALID_THEME_IDS = new Set<string>(THEME_OPTIONS.map((t) => t.id));
+
+export function isValidTheme(value: string | null | undefined): value is PresentationTheme {
+  return typeof value === "string" && VALID_THEME_IDS.has(value);
+}
+
+export function getThemeOption(theme: PresentationTheme): ThemeOption {
+  return THEME_OPTIONS.find((t) => t.id === theme) ?? THEME_OPTIONS[0]!;
+}
+
+export function isLightTheme(theme: PresentationTheme): boolean {
+  return Boolean(getThemeOption(theme).isLight);
+}
+
 interface ThemeContextValue {
   theme: PresentationTheme;
+  themeOption: ThemeOption;
+  isLight: boolean;
   setTheme: (theme: PresentationTheme) => void;
   isModalOpen: boolean;
   openModal: () => void;
@@ -116,7 +137,9 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "ph-royal-purple",
+  theme: DEFAULT_THEME,
+  themeOption: THEME_OPTIONS[0]!,
+  isLight: false,
   setTheme: () => {},
   isModalOpen: false,
   openModal: () => {},
@@ -125,35 +148,67 @@ const ThemeContext = createContext<ThemeContextValue>({
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const searchParams = useSearchParams();
-  const themeParam = searchParams.get("theme") as PresentationTheme | null;
-
-  const [theme, setThemeState] = useState<PresentationTheme>("ph-royal-purple");
+  const [theme, setThemeState] = useState<PresentationTheme>(DEFAULT_THEME);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const applyTheme = useCallback((nextTheme: PresentationTheme, persist: boolean) => {
+    setThemeState(nextTheme);
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      } catch {}
+    }
+  }, []);
+
   useEffect(() => {
-    const saved = localStorage.getItem("qa-deck-theme") as PresentationTheme | null;
-    const initial = themeParam ?? saved ?? "ph-royal-purple";
-    setThemeState(initial);
-    document.documentElement.setAttribute("data-theme", initial);
-  }, [themeParam]);
+    try {
+      const urlTheme = new URLSearchParams(window.location.search).get("theme");
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      const legacy = localStorage.getItem("home-theme");
+      const initial = isValidTheme(urlTheme)
+        ? urlTheme
+        : isValidTheme(saved)
+          ? saved
+          : isValidTheme(legacy)
+            ? legacy
+            : DEFAULT_THEME;
 
-  const setTheme = (newTheme: PresentationTheme) => {
-    setThemeState(newTheme);
-    document.documentElement.setAttribute("data-theme", newTheme);
-    localStorage.setItem("qa-deck-theme", newTheme);
-  };
+      applyTheme(initial, isValidTheme(urlTheme) || (!isValidTheme(saved) && isValidTheme(legacy)));
+    } catch {
+      document.documentElement.setAttribute("data-theme", DEFAULT_THEME);
+    }
 
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
-  const toggleModal = () => setIsModalOpen((prev) => !prev);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === THEME_STORAGE_KEY && isValidTheme(e.newValue)) {
+        applyTheme(e.newValue, false);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [applyTheme]);
+
+  const setTheme = useCallback(
+    (newTheme: PresentationTheme) => {
+      applyTheme(newTheme, true);
+    },
+    [applyTheme],
+  );
+
+  const openModal = useCallback(() => setIsModalOpen(true), []);
+  const closeModal = useCallback(() => setIsModalOpen(false), []);
+  const toggleModal = useCallback(() => setIsModalOpen((prev) => !prev), []);
 
   // Global keydown listener for 'T' / 'Escape'
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
       if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target?.isContentEditable
       ) {
         return;
       }
@@ -168,12 +223,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [toggleModal, closeModal]);
+
+  const themeOption = getThemeOption(theme);
+  const isLight = Boolean(themeOption.isLight);
 
   return (
     <ThemeContext.Provider
       value={{
         theme,
+        themeOption,
+        isLight,
         setTheme,
         isModalOpen,
         openModal,
@@ -183,10 +243,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     >
       {children}
 
-      {/* Theme Picker Modal */}
+      {/* Global Theme Picker Modal */}
       {isModalOpen && (
         <div
           className="theme-modal-backdrop open"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Choose Theme"
           onClick={(e) => {
             if (e.target === e.currentTarget) closeModal();
           }}
@@ -195,27 +258,26 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
             <div className="theme-modal-title">
               <span>Choose Theme</span>
               <button
+                type="button"
                 onClick={closeModal}
-                style={{
-                  background: "none",
-                  border: "none",
-                  color: "var(--cream-dim)",
-                  fontSize: "20px",
-                  cursor: "pointer",
-                }}
+                aria-label="Close theme picker"
+                className="theme-modal-close"
               >
                 ✕
               </button>
             </div>
-            <div className="theme-modal-sub">Press 'T' anytime to switch themes</div>
+            <div className="theme-modal-sub">
+              Applies to all pages & decks · Press &apos;T&apos; anytime
+            </div>
 
             <div className="theme-list">
               {THEME_OPTIONS.map((opt) => {
                 const isActive = opt.id === theme;
 
                 return (
-                  <div
+                  <button
                     key={opt.id}
+                    type="button"
                     className={`theme-option ${isActive ? "active" : ""}`}
                     onClick={() => {
                       setTheme(opt.id);
@@ -231,6 +293,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
                           background: opt.accent,
                           display: "inline-block",
                           boxShadow: `0 0 10px ${opt.accent}`,
+                          flexShrink: 0,
                         }}
                       />
                       <span
@@ -252,7 +315,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
                           height: "12px",
                           borderRadius: "3px",
                           background: opt.bg,
-                          border: "1px solid rgba(255,255,255,0.2)",
+                          border: "1px solid var(--gray-line)",
                         }}
                       />
                       <span
@@ -264,7 +327,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
                         }}
                       />
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>

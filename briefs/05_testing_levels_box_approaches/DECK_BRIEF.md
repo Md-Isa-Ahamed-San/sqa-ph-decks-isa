@@ -64,7 +64,7 @@
 - **Title:** Acceptance: <span class="hl">এটাই কি চেয়েছিলাম?</span>
 - **Subtitle (BN):** Client নিজে দেখে, তারপর sign-off
 - **Content:** Left: System test → "ঠিকমতো বানানো হয়েছে?" (QA). Right: UAT → "এটাই কি চাই?" (Client). Chip row: Requirement-এ ছিল আর ভাঙা = **bug** · Requirement-এ ছিল না, নতুন চাওয়া = **change request**
-- **Visual:** coded; two panels, user/client Lucide icon
+- **Visual:** image d05_s06_1 (the client at the laptop pointing at the lock message, Mim noting a change request, sign-off sheet waiting); System test / UAT labels and bug vs change request chips as overlays
 - **Form check:** two-sided comparison; passes.
 - **Steps:** 3 (1 left, 2 right, 3 chips)
 

@@ -209,6 +209,20 @@ export default defineDeck({
 
 ---
 
+## Parallel 2-Slide Subagent Build Protocol (Default for New Decks)
+
+To avoid context dilution and generic card repetition on full decks (10–25 slides), use **1 Coordinator + `ceil(N / 2)` specialist subagents in batched waves of 4–5**:
+
+1. **Coordinator Pre-Flight:** Lock `LOCKED_SCRIPT.md`, `DECK_BRIEF.md`, `VISUAL_SPEC.md` (with Character Sheet, Shared Objects, and varied per-slide `Form check`), and create `shared.tsx` + `meta.ts` before spawning subagents.
+2. **Image Prompt Writing (Step 4, when 3+ images):** Dispatch `ceil(images / 2)` subagents (waves of 4–5), 2 image slides each, using the locked Character Sheet, Shared Objects, and §10.1 style block; Coordinator merges into `IMAGE_PROMPTS.md`. Keep actual **image generation** sequential after Image #1 passes (Image #1 becomes Reference #2 alongside `anchor.png`).
+3. **Slide Building (Step 5):** Dispatch `ceil(N / 2)` subagents in **batched waves of 4–5**:
+   - **Strict ownership:** Agent `k` writes **only** `Slide(2k-1).tsx` and `Slide(2k).tsx` (never edits `shared.tsx`, `index.ts`, `deck.ts`, or `script.ts`).
+   - **Subagent handoff packet:** its 2 slides' brief/script/visual-spec blocks, exact `stepCount` + reveal order, previous/next slide titles & visual forms (for story transitions and layout variety), `shared.tsx` exports, and the §9 design contract.
+   - **Visual craft goal:** Focus full attention on bespoke visuals — animated meters/bars, custom SVG paths/diagrams, timelines, flows, or GSAP/CSS choreography — while obeying CSS vars only, Lucide-only icons, ≥80% mobile fill, 100px bottom clearance, and `prefers-reduced-motion`.
+4. **Coordinator Assembly & Continuity Gate:** Write `index.ts`, `deck.ts`, `script.ts`, register in `src/decks/index.ts`, verify `pnpm typecheck`, `pnpm lint`, `{click}`-to-`stepCount` sync, and review the full deck end-to-end so typography, spacing, and story pacing feel like one unified presentation.
+
+---
+
 ## Verification Checklist (Before Reporting Done)
 
 Run from repo root:

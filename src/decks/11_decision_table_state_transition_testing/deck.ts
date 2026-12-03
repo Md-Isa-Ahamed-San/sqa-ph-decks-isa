@@ -1,0 +1,98 @@
+import { defineDeck } from "~/lib/defineDeck";
+import { meta } from "./meta";
+import {
+  Slide01,
+  Slide02,
+  Slide03,
+  Slide04,
+  Slide05,
+  Slide06,
+  Slide07,
+  Slide08,
+  Slide09,
+  Slide10,
+} from "~/components/slides/deck11_dt_stt";
+
+export default defineDeck({
+  meta,
+  slides: [
+    {
+      type: "custom",
+      component: Slide01,
+      id: "dtstt-1",
+      stepCount: 0,
+      notes: "Hook: Sadia's café 3-condition combo rules and un-cancellable cooking order introduce Decision Table & State Transition Testing. Autoplay.",
+    },
+    {
+      type: "custom",
+      component: Slide02,
+      id: "dtstt-2",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "Step 1: Multiple conditions combined (Decision Table). Step 2: Behavior depending on state history such as 5 failed login attempts (State Transition).",
+    },
+    {
+      type: "custom",
+      component: Slide03,
+      id: "dtstt-3",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Decision Table anatomy: Conditions, Actions, Rules (Step 1), 2^N formula warning against 2x3=6 (Step 2), and zero-miss Y/N fill pattern (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide04,
+      id: "dtstt-4",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Collapsing rules with Don't-Care (-): raw columns with identical actions (Step 1), merge to '-' (Step 2), N vs '-' guardrail (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide05,
+      id: "dtstt-5",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "State Transition 4 building blocks (State, Input/Event, Transition, Output) on Sadia's order (Step 1), plus 5 failed login attempts Lock tie-in (Step 2).",
+    },
+    {
+      type: "custom",
+      component: Slide06,
+      id: "dtstt-6",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "State Diagram shows only valid paths (Step 1), while State Table exposes hidden Invalid Transitions even when UI hides buttons (Step 2).",
+    },
+    {
+      type: "custom",
+      component: Slide07,
+      id: "dtstt-7",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Walkthrough 1: rahim@test.com Checkout Discount Decision Table — R1/R2 (Step 1), R3/R4 with Member '-' (Step 2), R5/R6 shrinking 8 raw combinations to 6 clean Test Cases (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide08,
+      id: "dtstt-8",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Walkthrough 2: Order Status State Diagram — forward path Pending to Delivered (Step 1), valid Cancel branches (Step 2), 4 blocked Invalid Transitions (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide09,
+      id: "dtstt-9",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Black-Box Technique Picker: EP+BVA for single input ranges (Step 1), Decision Table for 2+ conditions (Step 2), State Transition for status flows & history (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide10,
+      id: "dtstt-10",
+      stepCount: 0,
+      notes: "Recap only: When to Use, 2^N + '-', 4 State parts + Invalid Traps, Right Tool Picker. No next-video teaser.",
+    },
+  ],
+});

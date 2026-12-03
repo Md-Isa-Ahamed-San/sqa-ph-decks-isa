@@ -1,0 +1,98 @@
+import { defineDeck } from "~/lib/defineDeck";
+import { meta } from "./meta";
+import {
+  Slide01,
+  Slide02,
+  Slide03,
+  Slide04,
+  Slide05,
+  Slide06,
+  Slide07,
+  Slide08,
+  Slide09,
+  Slide10,
+} from "~/components/slides/deck08_scenarios";
+
+export default defineDeck({
+  meta,
+  slides: [
+    {
+      type: "custom",
+      component: Slide01,
+      id: "scen-1",
+      stepCount: 0,
+      notes: "Hook: Nadia's Cox's Bazar Trip Checklist analogy leads straight into her E-Commerce Checkout scenario task. Autoplay.",
+    },
+    {
+      type: "custom",
+      component: Slide02,
+      id: "scen-2",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "Define Test Scenario (What to test / Test Condition, Step 1), then contrast fast 10-minute Scenario Map against jumping straight into 50 messy Test Cases (Step 2).",
+    },
+    {
+      type: "custom",
+      component: Slide03,
+      id: "scen-3",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "Test Scenario (Map = What to test, Step 1) vs Test Case (GPS = How to test, Step 2). Deliver the Junior QA interview distinction slowly by mouth.",
+    },
+    {
+      type: "custom",
+      component: Slide04,
+      id: "scen-4",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "1-to-Many tree branching on Checkout Coupon scenario: TC-01 SAVE10 (Positive), TC-02 EXPIRED50 (Negative), TC-03 empty box (Negative).",
+    },
+    {
+      type: "custom",
+      component: Slide05,
+      id: "scen-5",
+      stepCount: 4,
+      initialStep: 0,
+      notes: "4-step ProcessLane for deriving scenarios from requirements: Split Sub-Areas, Mark Rules, Write Scenarios, Tag Req ID.",
+    },
+    {
+      type: "custom",
+      component: Slide06,
+      id: "scen-6",
+      stepCount: 4,
+      initialStep: 0,
+      notes: "4 Scenario Lenses on Checkout: Positive (SAVE10), Negative (expected error = Pass!), Edge (double-click Place Order), End-to-End (full rahim@test.com -> #ORD-1042 flow).",
+    },
+    {
+      type: "custom",
+      component: Slide07,
+      id: "scen-7",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Granularity & Naming Rules: Too Broad vs Too Tiny vs Just Right, plus 3 clean rules (Verify..., 1 rule per line, consistent TS-CHK-01 ID).",
+    },
+    {
+      type: "custom",
+      component: Slide08,
+      id: "scen-8",
+      stepCount: 4,
+      initialStep: 0,
+      notes: "Walkthrough Part 1: Map US-201 Checkout requirements (REQ-01 to REQ-04) directly to TS-CHK-01 through TS-CHK-08 right on the slide.",
+    },
+    {
+      type: "custom",
+      component: Slide09,
+      id: "scen-9",
+      stepCount: 4,
+      initialStep: 0,
+      notes: "Walkthrough Part 2: Build the 6-column E-Commerce Checkout Test Scenario Matrix (Cart, Coupon, Shipping, Payment & E2E) + coverage/priority audit and Junior interview tip by mouth.",
+    },
+    {
+      type: "custom",
+      component: Slide10,
+      id: "scen-10",
+      stepCount: 0,
+      notes: "Recap only: Map First, 1-to-Many, 4 Lenses, Matrix = Coverage Proof. No next-video teaser.",
+    },
+  ],
+});

@@ -1,0 +1,98 @@
+import { defineDeck } from "~/lib/defineDeck";
+import { meta } from "./meta";
+import {
+  Slide01,
+  Slide02,
+  Slide03,
+  Slide04,
+  Slide05,
+  Slide06,
+  Slide07,
+  Slide08,
+  Slide09,
+  Slide10,
+} from "~/components/slides/deck12_ai_test_cases";
+
+export default defineDeck({
+  meta,
+  slides: [
+    {
+      type: "custom",
+      component: Slide01,
+      id: "aitc-1",
+      stepCount: 0,
+      notes: "Hook: Tariq's super-fast intern drafts 10 Login test cases in 10 seconds, but adds Phantom UI and wrong rules. Autoplay.",
+    },
+    {
+      type: "custom",
+      component: Slide02,
+      id: "aitc-2",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "Step 1: AI is a fast drafting assistant. Step 2: AI is never a Test Oracle or final judge.",
+    },
+    {
+      type: "custom",
+      component: Slide03,
+      id: "aitc-3",
+      stepCount: 4,
+      initialStep: 0,
+      notes: "4-Part R-C-C-F QA Prompt Formula: Role (Step 1), Context + Out-of-Scope (Step 2), Criteria + EP/BVA (Step 3), Table Format (Step 4).",
+    },
+    {
+      type: "custom",
+      component: Slide04,
+      id: "aitc-4",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Step 1: Sanitized Login AC-1..AC-3. Step 2: Never paste real PII or secrets (Shadow AI risk). Step 3: Use dummy data + strict constraint.",
+    },
+    {
+      type: "custom",
+      component: Slide05,
+      id: "aitc-5",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "3 AI Hallucinations exposed by scanner: Phantom UI (Step 1), Invented Rule 3 vs 5 (Step 2), Flawed Oracle (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide06,
+      id: "aitc-6",
+      stepCount: 4,
+      initialStep: 0,
+      notes: "4 Common AI Blind Spots: Exact BVA 4th attempt (Step 1), Locked State Login (Step 2), Error Masking (Step 3), Spaces & Empty (Step 4).",
+    },
+    {
+      type: "custom",
+      component: Slide07,
+      id: "aitc-7",
+      stepCount: 4,
+      initialStep: 0,
+      notes: "4-Step HITL Verification Gate: Align AC (Step 1), Fix Data & Oracles (Step 2), Add BVA & Gaps (Step 3), Standardize & Trace (Step 4).",
+    },
+    {
+      type: "custom",
+      component: Slide08,
+      id: "aitc-8",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Walkthrough 1: Sanitized Login R-C-C-F Prompt (Step 1), AI-TC-03 Phantom UI DELETE (Step 2), AI-TC-04 Wrong Rule FIX + Missing BVA ADD (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide09,
+      id: "aitc-9",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Walkthrough 2: Production-ready 6-case Login suite TC-LOG-01..03 (Step 1), BVA 4th & 5th attempts TC-LOG-04..05 (Step 2), Locked state TC-LOG-06 (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide10,
+      id: "aitc-10",
+      stepCount: 0,
+      notes: "Recap only: Assistant not Oracle, R-C-C-F + Privacy, Hallucinations & Blind Spots, 4-Step HITL Gate. No next-video teaser.",
+    },
+  ],
+});

@@ -22,7 +22,7 @@ Legend — **Visual:** 🖼 = AI image from `IMAGE_PROMPTS.md` (file in `public/
 | 1 | **Mim's First Sprint** · Mim-এর প্রথম Sprint | 🖼 `s01-mim-first-day.png` as whole-slide + HTML title | 1 (autoplay) | Hook: QA who tests only at the end sits idle in week 1, drowns on the last day |
 | 2 | **The old way: Waterfall** · পুরোনো পদ্ধতি | 🎞 5-month calendar bar fills Month 1→5; at Month 5 a bomb/red flag lands on "Login lockout" | 2 | Month 1 requirements, 2–4 dev, Month 5 QA sees lockout bug with no unlock path |
 | 3 | **The Agile way** · একই গল্প, নতুন পদ্ধতি | 🎞 two 1-week loops; BUG found Week 1 → small "unlock email" card slides into Sprint 2 | 2 | Same bug, cheap fix because feedback was early |
-| 4 | **The Manifesto, simply** · চারটা জোড়া value | 🎞 4 see-saw cards (left heavier, right still present) + "2001 · Snowbird, Utah" chip | 5 | Docs ≠ none, Agile ≠ no planning. Verify wording (GUIDELINES §6) |
+| 4 | **The Manifesto, simply** · চারটা জোড়া value | 🎞 4 Left-vs-Right weighted rows (`VALUE MORE` > `STILL NEEDED`, animated 70/30 bar) + Step 5 myth-buster callout. `Form check: shape=two sides (weighted priority pairs); form=4 Left-vs-Right weighted rows; why=matches "বাম পাশ বেশি important, ডান পাশও দরকার"` | 5 | Each click explains the English pair in plain Bangla + Mim/Login example; click 5: Docs ≠ none, Agile ≠ no planning. Verify wording (GUIDELINES §6) |
 | 5 | **Agile = idea, Scrum = road** · চিন্তা বনাম রাস্তা | 🎞 map with a road drawing itself (SVG stroke) from "Agile" pin to "Scrum" milestones; Kanban/XP as faint side roads | 2 | Agile is mindset; Scrum is one framework |
 
 ### Phase 2 — Team, artifacts, "done" (s6–s12)

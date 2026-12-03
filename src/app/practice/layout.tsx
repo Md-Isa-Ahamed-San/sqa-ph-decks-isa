@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import "./practice.css";
 import { AuthProvider } from "~/lib/practice/auth-context";
 import { CartProvider } from "~/lib/practice/cart-context";
-import { ThemeProvider } from "~/components/viewer/ThemeContext";
 import { Navbar } from "~/components/practice/Navbar";
 
 export const metadata = {
@@ -18,7 +17,6 @@ export default function PracticeLayout({
 }) {
   return (
     <Suspense>
-    <ThemeProvider>
       <AuthProvider>
         <CartProvider>
           <div className="practice-shell font-sans">
@@ -32,7 +30,6 @@ export default function PracticeLayout({
           </div>
         </CartProvider>
       </AuthProvider>
-    </ThemeProvider>
     </Suspense>
   );
 }

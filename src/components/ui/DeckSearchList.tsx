@@ -2,216 +2,242 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  Search,
-  ArrowUpRight,
-  Layers,
-  Sparkles,
-  Command,
-  Monitor,
-  FileText,
-} from "lucide-react";
+import { Search, ArrowUpRight, BookOpen, FileText, FlaskConical, ListChecks, Command, X } from "lucide-react";
 import type { DeckMeta } from "~/lib/types";
+import { useTheme } from "~/components/viewer/ThemeContext";
+import { ThemeButton } from "~/components/ui/ThemeButton";
 
 interface DeckSearchListProps {
   decks: DeckMeta[];
   scriptSlugs: string[];
+  studySlugs: string[];
 }
 
-export function DeckSearchList({ decks, scriptSlugs }: DeckSearchListProps) {
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const chip = (active: boolean) =>
+  `rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+    active
+      ? "border-[var(--accent)] bg-[rgba(var(--accent-rgb),0.15)] text-[var(--accent)]"
+      : "border-[var(--gray-line)] bg-[var(--bg-card)] text-[var(--cream-muted)] hover:text-[var(--cream)]"
+  }`;
+
+export function DeckSearchList({ decks, scriptSlugs, studySlugs }: DeckSearchListProps) {
   const [query, setQuery] = useState("");
+  const [activeModule, setModule] = useState<number | null>(null);
+  const [scriptOnly, setScriptOnly] = useState(false);
+  const [studyOnly, setStudyOnly] = useState(false);
+  const { isLight } = useTheme();
 
-  const filteredDecks = useMemo(() => {
-    if (!query.trim()) return decks;
+  const modules = useMemo(() => [...new Set(decks.map((d) => d.module))].sort((a, b) => a - b), [decks]);
+
+  const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
-    return decks.filter((d) => {
-      return (
-        d.title.toLowerCase().includes(q) ||
-        d.titleBn.toLowerCase().includes(q) ||
-        d.tags.some((t) => t.toLowerCase().includes(q)) ||
-        d.slug.toLowerCase().includes(q) ||
-        String(d.videoNo).includes(q)
-      );
-    });
-  }, [decks, query]);
+    return decks.filter(
+      (d) =>
+        (activeModule === null || d.module === activeModule) &&
+        (!scriptOnly || scriptSlugs.includes(d.slug)) &&
+        (!studyOnly || studySlugs.includes(d.slug)) &&
+        (!q ||
+          d.title.toLowerCase().includes(q) ||
+          d.titleBn.toLowerCase().includes(q) ||
+          d.tags.some((t) => t.toLowerCase().includes(q)) ||
+          d.slug.toLowerCase().includes(q) ||
+          String(d.videoNo).includes(q)),
+    );
+  }, [decks, scriptSlugs, studySlugs, query, activeModule, scriptOnly, studyOnly]);
 
-  const slideCountMap: Record<string, number> = {
-    "01_sqa_foundations_mindset_career": 10,
-    "02_sdlc_models_waterfall_vmodel_iterative": 9,
+  const reset = () => {
+    setQuery("");
+    setModule(null);
+    setScriptOnly(false);
+    setStudyOnly(false);
   };
 
   return (
-    <div className="flex flex-col gap-10">
-      {/* Search Input Bar */}
-      <div className="mx-auto w-full max-w-2xl">
-        <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter decks by topic, Bengali title, tag, or video number..."
-            className="w-full rounded-xl border border-white/[0.1] bg-[#120D26]/60 py-3.5 pl-11 pr-24 text-sm font-medium text-white placeholder-slate-400 backdrop-blur-md transition-all focus:border-violet-500/50 focus:bg-[#150F2F] focus:outline-none focus:ring-1 focus:ring-violet-500/40"
-          />
-          {query ? (
-            <button
-              onClick={() => setQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md bg-white/10 px-2.5 py-1 font-mono text-xs font-medium text-slate-300 hover:bg-white/15 hover:text-white transition-colors"
-            >
-              Clear
-            </button>
-          ) : (
-            <span className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-slate-400">
-              {decks.length} Decks
+    <main className="min-h-screen bg-[var(--bg-deep)] text-[var(--cream)] antialiased transition-colors">
+      {/* Nav */}
+      <nav className="sticky top-0 z-20 border-b border-[var(--gray-line)] bg-[var(--bg-deep)]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3">
+            <img
+              src={isLight ? "/ph-logo-svg/Main-Dark.svg" : "/ph-logo-svg/Main-White.svg"}
+              alt="Programming Hero"
+              className="h-7 w-auto"
+            />
+            <span className="hidden font-mono text-xs text-[var(--cream-muted)] sm:inline">
+              SQA Slide Hub
             </span>
-          )}
+          </div>
+          <div className="flex items-center gap-2">
+            <Link href="/curriculum" className={`${chip(false)} inline-flex items-center gap-1.5`}>
+              <ListChecks className="h-3.5 w-3.5 text-[var(--accent)]" />
+              Curriculum
+            </Link>
+            <Link href="/study" className={`${chip(false)} inline-flex items-center gap-1.5`}>
+              <BookOpen className="h-3.5 w-3.5" />
+              Study Hub
+            </Link>
+            <Link href="/practice" className={`${chip(false)} inline-flex items-center gap-1.5`}>
+              <FlaskConical className="h-3.5 w-3.5" />
+              Practice App
+            </Link>
+            <ThemeButton />
+          </div>
         </div>
-      </div>
+      </nav>
 
-      {/* Presentation Cards Grid */}
-      {filteredDecks.length === 0 ? (
-        <div className="rounded-2xl border border-white/[0.08] bg-[#120D26]/50 p-12 text-center backdrop-blur-sm">
-          <p className="text-lg font-semibold text-white">
-            No presentation decks match &ldquo;{query}&rdquo;
+      <div className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6">
+        {/* Hero */}
+        <header className="mb-6">
+          <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+            SQA Slide <span className="text-[var(--accent)]">Presentations</span>
+          </h1>
+          <p className="mt-1.5 text-sm text-[var(--cream-muted)]">
+            {decks.length} decks · 1920×1080 · English + বাংলা
           </p>
-          <p className="bangla text-sm text-slate-400 mt-1.5">
-            অন্য কোনো কিওয়ার্ড দিয়ে সার্চ করুন অথবা ফিল্টার রিসেট করুন
-          </p>
-          <button
-            onClick={() => setQuery("")}
-            className="mt-5 inline-flex items-center gap-2 rounded-lg border border-violet-500/30 bg-violet-500/15 px-4 py-2 font-mono text-xs font-semibold text-violet-300 hover:bg-violet-500/25 transition-colors"
-          >
-            Clear Search
-          </button>
+        </header>
+
+        {/* Toolbar */}
+        <div className="mb-5 flex flex-col gap-3">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--cream-dim)]" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search by title, বাংলা title, tag or video no..."
+              aria-label="Search decks"
+              className="w-full rounded-xl border border-[var(--gray-line)] bg-[var(--bg-card)] py-2.5 pl-10 pr-10 text-sm text-[var(--cream)] placeholder-[var(--cream-dim)] focus:border-[var(--accent)] focus:outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--cream-dim)] hover:text-[var(--cream)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={() => setModule(null)} className={chip(activeModule === null)} aria-pressed={activeModule === null}>
+              All
+            </button>
+            {modules.map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setModule(m)}
+                className={chip(activeModule === m)}
+                aria-pressed={activeModule === m}
+              >
+                M{pad(m)}
+              </button>
+            ))}
+            <span className="mx-1 h-5 w-px bg-[var(--gray-line)]" />
+            <button
+              type="button"
+              onClick={() => setScriptOnly((v) => !v)}
+              className={`${chip(scriptOnly)} inline-flex items-center gap-1.5`}
+              aria-pressed={scriptOnly}
+            >
+              <FileText className="h-3.5 w-3.5" />
+              Has script
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudyOnly((v) => !v)}
+              className={`${chip(studyOnly)} inline-flex items-center gap-1.5`}
+              aria-pressed={studyOnly}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              Has study ({studySlugs.length})
+            </button>
+            <span className="ml-auto font-mono text-xs text-[var(--cream-dim)]">
+              Showing {filtered.length} of {decks.length}
+            </span>
+          </div>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredDecks.map((deck) => {
-            const slideCount = slideCountMap[deck.slug] ?? 12;
 
-            return (
+        {/* Grid */}
+        {filtered.length === 0 ? (
+          <div className="rounded-xl border border-[var(--gray-line)] bg-[var(--bg-card)] p-10 text-center">
+            <p className="font-semibold">No decks match these filters</p>
+            <p className="font-bangla mt-1 text-sm text-[var(--cream-muted)]">অন্য keyword দিয়ে search করো বা filter reset করো</p>
+            <button type="button" onClick={reset} className={`${chip(true)} mt-4`}>
+              Reset filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((deck) => (
               <div
                 key={deck.slug}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#120D28]/70 p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/40 hover:bg-[#161033]/90 hover:shadow-xl"
+                className="group flex flex-col rounded-xl border border-[var(--gray-line)] bg-[var(--bg-card)] p-4 transition-all hover:-translate-y-0.5 hover:border-[rgba(var(--accent-rgb),0.5)]"
               >
-                <div>
-                  {/* Card Header: Module Pill & Status Badge */}
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 font-mono text-xs font-semibold tracking-wider text-violet-300 uppercase">
-                      Module {String(deck.module).padStart(2, "0")} · Video {String(deck.videoNo).padStart(2, "0")}
-                    </span>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-semibold tracking-wider text-[var(--accent)]">
+                    M{pad(deck.module)} · V{pad(deck.videoNo)}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--cream-muted)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                    Published
+                  </span>
+                </div>
 
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-emerald-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      Ready to Present
-                    </span>
-                  </div>
+                <h2 className="font-display mt-2 line-clamp-2 text-base font-bold leading-snug">{deck.title}</h2>
+                <p className="font-bangla mt-0.5 line-clamp-1 text-sm text-[var(--cream-muted)]">{deck.titleBn}</p>
 
-                  {/* Card Title & Bengali Subtitle */}
-                  <h2 className="font-display mt-5 text-2xl font-bold tracking-tight text-white group-hover:text-violet-200 transition-colors">
-                    {deck.title}
-                  </h2>
-
-                  <p className="bangla mt-1.5 text-base font-semibold text-violet-300/80">
-                    {deck.titleBn}
-                  </p>
-
-                  {/* Description */}
-                  {deck.description && (
-                    <p className="mt-3.5 text-sm leading-relaxed text-slate-300/80">
-                      {deck.description}
-                    </p>
+                <div className="mt-auto flex gap-2 pt-4">
+                  <Link
+                    href={`/deck/${deck.slug}`}
+                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent-contrast-text)] transition-opacity hover:opacity-90"
+                  >
+                    Deck <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                  {scriptSlugs.includes(deck.slug) && (
+                    <Link
+                      href={`/script/${deck.slug}`}
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--gray-line)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--cream)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      <FileText className="h-3.5 w-3.5" /> Script
+                    </Link>
+                  )}
+                  {studySlugs.includes(deck.slug) && (
+                    <Link
+                      href={`/study/${deck.slug}`}
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--purple-border)] bg-[var(--purple-bg)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)]"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" /> Study
+                    </Link>
                   )}
                 </div>
-
-                {/* Bottom Section: Metadata, Tags & Action */}
-                <div className="mt-7 border-t border-white/[0.06] pt-5">
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {deck.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-slate-300"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Meta Specs & Launch Button */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 font-mono text-xs text-slate-400">
-                      <span className="flex items-center gap-1">
-                        <Layers className="h-3.5 w-3.5 text-violet-400" />
-                        {slideCount} Slides
-                      </span>
-                      <span>·</span>
-                      <span className="flex items-center gap-1">
-                        <Monitor className="h-3.5 w-3.5 text-violet-400" />
-                        1080p
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      {scriptSlugs.includes(deck.slug) && (
-                        <Link
-                          href={`/script/${deck.slug}`}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-violet-500/30 bg-violet-500/10 px-4 py-2 font-mono text-xs font-semibold text-violet-200 hover:bg-violet-500/20 active:scale-95 transition-all"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          Open Script
-                        </Link>
-                      )}
-                      <Link
-                        href={`/deck/${deck.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 font-mono text-xs font-semibold text-white shadow-sm hover:bg-violet-500 active:scale-95 transition-all"
-                      >
-                        Open Deck
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
               </div>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Keyboard Controls Footer Bar */}
-      <footer className="mt-4 rounded-xl border border-white/[0.08] bg-[#0E0A20]/80 p-5 backdrop-blur-sm">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/[0.06] text-violet-300 border border-white/[0.08]">
-              <Command className="h-3.5 w-3.5" />
-            </span>
-            <span className="font-mono text-xs font-semibold text-slate-300 uppercase tracking-wider">
-              Deck Navigation Shortcuts
-            </span>
+            ))}
           </div>
+        )}
 
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-400">
-            <span className="flex items-center gap-1.5 rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-1">
-              <kbd className="rounded bg-white/10 px-1 py-0.5 text-[10px] text-white">Space</kbd>
-              /
-              <kbd className="rounded bg-white/10 px-1 py-0.5 text-[10px] text-white">→</kbd>
-              Next Step/Slide
+        {/* Shortcuts */}
+        <footer className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--gray-line)] pt-4 font-mono text-[11px] text-[var(--cream-dim)]">
+          <span className="inline-flex items-center gap-1.5">
+            <Command className="h-3.5 w-3.5" /> Deck shortcuts
+          </span>
+          {[
+            ["Space / →", "Next"],
+            ["←", "Prev"],
+            ["F", "Fullscreen"],
+            ["T", "Themes"],
+          ].map(([k, label]) => (
+            <span key={k}>
+              <kbd className="rounded border border-[var(--gray-line)] bg-[var(--bg-card)] px-1.5 py-0.5 text-[var(--cream-muted)]">{k}</kbd>{" "}
+              {label}
             </span>
-            <span className="flex items-center gap-1.5 rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-1">
-              <kbd className="rounded bg-white/10 px-1 py-0.5 text-[10px] text-white">←</kbd>
-              Prev Slide
-            </span>
-            <span className="flex items-center gap-1.5 rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-1">
-              <kbd className="rounded bg-white/10 px-1 py-0.5 text-[10px] text-white">F</kbd>
-              Fullscreen
-            </span>
-            <span className="flex items-center gap-1.5 rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-1">
-              <kbd className="rounded bg-white/10 px-1 py-0.5 text-[10px] text-white">T</kbd>
-              Themes
-            </span>
-          </div>
-        </div>
-      </footer>
-    </div>
+          ))}
+        </footer>
+      </div>
+    </main>
   );
 }

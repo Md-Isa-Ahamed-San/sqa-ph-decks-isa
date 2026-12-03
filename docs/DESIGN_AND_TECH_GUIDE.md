@@ -859,15 +859,20 @@ Videos are watched on phones, so **any text a student must read has a hard minim
 **Division of labor:** Claude never generates images — it hands you a ready-to-paste prompt; **you** generate in **Google Banana Pro** and drop the asset into `public/slides/<NN_slug>/`. Most slides need **no** image (archetypes are vector/text); reserve real images for hero openers and story-hook moments (e.g. the Mars Orbiter disaster). All titles/labels stay as **HTML text overlays** — never baked into the image.
 
 ### 10.1 The Locked Style Block (append to EVERY prompt, verbatim)
-This is what makes 54 videos of images look like one family:
+This is what makes 54 videos of images look like one family. It describes the look of `anchor.png` (the QA/QC/Testing kitchen) and the Deck 01–03 images (e.g. `s15-house-inspector.png`): **detailed 2D animated-series scenes with named characters**, not icon art.
 ```
-STYLE: flat minimal vector illustration, modern tech-editorial look,
-dark background #0E0920, primary accent purple #A78BFA, secondary cyan #22D3EE,
-thin consistent line weight, soft outer glow, generous negative space,
-clean geometric shapes, centered composition, 16:9 widescreen.
-NEGATIVE: no text, no letters, no numbers, no labels, no logos, no watermark,
-no photorealism, no 3D render, no clutter, no busy background, no gradients banding.
+STYLE: detailed 2D animated-series illustration, cel-shaded with clean confident
+outlines and soft gradient shading, a rich lived-in scene with real props and
+background detail, expressive named characters with friendly faces and clear body
+language, cinematic warm practical lighting (lamps, screens, sunset glow) against a
+deep indigo-purple night palette (base #0E0920, purple #A78BFA and cyan #22D3EE
+accent lights, small warm amber highlights), main subject large and readable on a
+phone, softer background for depth, 16:9 widescreen.
+NEGATIVE: no flat icon art, no neon line-art, no abstract geometric symbols as the
+main subject, no photorealism, no 3D render, no watermark, no logos, no brand names,
+no garbled or misspelled text, no Bangla text, no extra fingers, no off-model characters.
 ```
+> Replaced on 2026-12-03: the old block ("flat minimal vector, clean geometric shapes, soft outer glow") produced the neon icon images in Decks 04–12. Never use it again.
 
 ### 10.2 Prompt Template (what Claude hands you)
 ```
@@ -878,10 +883,10 @@ ASPECT: 16:9 widescreen (1920×1080 framing)
 ```
 Example:
 ```
-SUBJECT: a stylized spacecraft drifting slightly off its orbital path toward a distant planet.
-COMPOSITION: single focal craft upper-left, long thin dotted trajectory arc, planet small lower-right, wide empty space for an HTML stat overlay.
-STYLE: flat minimal vector illustration, modern tech-editorial look, dark background #0E0920, primary accent purple #A78BFA, secondary cyan #22D3EE, thin consistent line weight, soft outer glow, generous negative space, clean geometric shapes, centered composition, 16:9 widescreen.
-NEGATIVE: no text, no letters, no numbers, no labels, no logos, no watermark, no photorealism, no 3D render, no clutter, no busy background, no gradients banding.
+SUBJECT: Two mission-control engineers in a dark control room at night watching a big wall screen where a sleek spacecraft drifts slightly off its orbital arc toward Mars, one engineer holding a paper printout with a red circled mismatch while the other points urgently at the trajectory display.
+COMPOSITION: Engineers and control desk large in the lower-left and middle, glowing trajectory screen upper-right, wide calm dark ceiling across the top 20% for an HTML stat overlay.
+STYLE: detailed 2D animated-series illustration, cel-shaded with clean confident outlines and soft gradient shading, a rich lived-in scene with real props and background detail, expressive named characters with friendly faces and clear body language, cinematic warm practical lighting (lamps, screens, sunset glow) against a deep indigo-purple night palette (base #0E0920, purple #A78BFA and cyan #22D3EE accent lights, small warm amber highlights), main subject large and readable on a phone, softer background for depth, 16:9 widescreen.
+NEGATIVE: no flat icon art, no neon line-art, no abstract geometric symbols as the main subject, no photorealism, no 3D render, no watermark, no logos, no brand names, no garbled or misspelled text, no Bangla text, no extra fingers, no off-model characters.
 ASPECT: 16:9 widescreen (1920×1080 framing)
 ```
 
@@ -893,7 +898,10 @@ Banana Pro has no CLI flags; it locks style via **reference images**:
 4. If a palette ever drifts, regenerate against `anchor.png` rather than accepting the off-style frame.
 
 ### 10.4 Image Rules
-- 16:9, dark `#0E0920` field, accent `#A78BFA` / cyan `#22D3EE`, **zero text inside the image**.
-- Labels, numbers, and titles are HTML overlays positioned in `%` inside the image wrapper (so they stay crisp, translatable, and theme-colored).
+- 16:9, deep indigo-purple night palette with purple `#A78BFA` / cyan `#22D3EE` accent light, detailed 2D animated-series scene (see §10.1). Abstract icon or line-art images are not allowed for story, analogy, before/after or process slides.
+- **Show the story, not a symbol:** a story or analogy image shows the named character *doing* the thing in a real place (Nabila at the roller-coaster height gate, the cook portioning biryani), never a floating funnel/shield/arch standing in for it.
+- **Characters:** every deck that has a named character keeps a CHARACTER BLOCK in its `IMAGE_PROMPTS.md` (hair, face, outfit, one signature prop) and pastes it into every prompt with that person (see `briefs/03_agile_scrum_qa_role_in_sprints/IMAGE_PROMPTS.md`).
+- **Text:** by default no text in the image; labels, numbers and all Bangla are HTML overlays positioned in `%` inside the image wrapper (crisp, translatable, theme-colored). Short English words may be baked in only when the prompt lists the exact words (as in `anchor.png`).
+- Leave a calm zone (sky, wall, dark corner) where each overlay label will sit, but keep the scene detailed everywhere else.
 - Save to `public/slides/<NN_slug>/`; keep filenames stable (the Step-6 review refers to them by slide title, not number).
 - One running example per video where possible (e.g. the shared Login page) so visuals reinforce the narrative.

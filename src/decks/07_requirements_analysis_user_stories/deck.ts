@@ -1,0 +1,98 @@
+import { defineDeck } from "~/lib/defineDeck";
+import { meta } from "./meta";
+import {
+  Slide01,
+  Slide02,
+  Slide03,
+  Slide04,
+  Slide05,
+  Slide06,
+  Slide07,
+  Slide08,
+  Slide09,
+  Slide10,
+} from "~/components/slides/deck07_requirements";
+
+export default defineDeck({
+  meta,
+  slides: [
+    {
+      type: "custom",
+      component: Slide01,
+      id: "req-1",
+      stepCount: 0,
+      notes: "Hook: Tanvir's tailor analogy (vague shirt order) leads into Tanvir's first sprint Login requirement. Autoplay.",
+    },
+    {
+      type: "custom",
+      component: Slide02,
+      id: "req-2",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "Define Requirements Analysis and Test Basis (Step 1), then Shift-Left: fixing a doc takes minutes vs costly late rework (Step 2).",
+    },
+    {
+      type: "custom",
+      component: Slide03,
+      id: "req-3",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "Functional (what Login does: valid login -> Dashboard, Wrong@999 -> error) vs Non-Functional (how well: 3s load, masked password, Chrome/mobile).",
+    },
+    {
+      type: "custom",
+      component: Slide04,
+      id: "req-4",
+      stepCount: 4,
+      initialStep: 0,
+      notes: "4-Question Lens on vague Login requirement: Red-flag words, Error path, Boundary, After-state. Missing detail is a question first, not an instant bug.",
+    },
+    {
+      type: "custom",
+      component: Slide05,
+      id: "req-5",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Tree breakdown of Login User Story: As a (registered user), I want (email & password login), So that (safely access dashboard).",
+    },
+    {
+      type: "custom",
+      component: Slide06,
+      id: "req-6",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "User Story (big picture) vs Acceptance Criteria (exact Done checklist). Cover the Junior QA interview question slowly by mouth + 3 QA checks.",
+    },
+    {
+      type: "custom",
+      component: Slide07,
+      id: "req-7",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Given-When-Then sequential lane on 5th failed login (Wrong@999 -> 15 min lock + exact message). Useful for manual QA too, great interview example.",
+    },
+    {
+      type: "custom",
+      component: Slide08,
+      id: "req-8",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Walkthrough Part 1: Read sample User Story US-101 and expose gaps in each of the 3 draft AC lines right on the slide.",
+    },
+    {
+      type: "custom",
+      component: Slide09,
+      id: "req-9",
+      stepCount: 5,
+      initialStep: 0,
+      notes: "Walkthrough Part 2: 5 sharp questions routed to PO/Designer/Dev + Golden Rule (record confirmed answers in Requirement Analysis Notes & Jira ticket).",
+    },
+    {
+      type: "custom",
+      component: Slide10,
+      id: "req-10",
+      stepCount: 0,
+      notes: "Recap only: Read Early, Hunt Gaps, Story + Given-When-Then, Ask & Write Down. No next-video teaser.",
+    },
+  ],
+});

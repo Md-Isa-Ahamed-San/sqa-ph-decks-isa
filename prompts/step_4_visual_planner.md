@@ -12,10 +12,10 @@ INPUT (I will paste):
 - STYLE LINE (use it word for word in every image prompt)
 - For each slide: title, on-screen text, and my script (or 3-5 script beats)
 
-STYLE LINE (default: PH Royal Purple, replace if I give another theme):
-"flat vector illustration, deep dark purple background (#0E0920), crisp violet
-accent (#A78BFA), clean simple shapes, consistent line weight, high contrast,
-no text, no letters, no logos"
+STYLE LINE (default): use the STYLE + NEGATIVE block from
+docs/DESIGN_AND_TECH_GUIDE.md §10.1 word for word: detailed 2D animated-series
+scenes with named characters, matching public/slides/_style/anchor.png and the
+Deck 01–03 images. Never flat icon / neon line-art.
 
 DECISION RULE, per slide:
 - NEEDS IMAGE: a story or real event, an analogy (kitchen, T-shape), a
@@ -35,9 +35,12 @@ RULES FOR IMAGES:
 4. Every image maps to exactly one script beat. If I cannot say "this appears
    when I say X", drop it.
 5. Keep one running example (such as our course demo web app: Login,
-   Registration, User Profile, or E-Commerce Checkout) or one character style
-   across the whole deck.
-6. Phone-readable: few large objects, no tiny details.
+   Registration, User Profile, or E-Commerce Checkout) and one named character
+   across the whole deck. Write a CHARACTER BLOCK (hair, face, outfit, signature
+   prop) and paste it into every prompt with that person.
+6. Phone-readable: one large focal subject, but a detailed, lived-in scene
+   around it. Show the story or analogy literally (the character doing the thing
+   in a real place), never an abstract symbol (funnel, shield, arch) for it.
 7. No real people, no copyrighted characters or logos.
 8. Aspect ratio guidance for the 1920x1080 stage (safe height 680-810px):
    - 1:1 (Square): Best for cards, two-column split panels, and comparison sides.

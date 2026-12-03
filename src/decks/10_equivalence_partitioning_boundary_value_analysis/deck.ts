@@ -1,0 +1,98 @@
+import { defineDeck } from "~/lib/defineDeck";
+import { meta } from "./meta";
+import {
+  Slide01,
+  Slide02,
+  Slide03,
+  Slide04,
+  Slide05,
+  Slide06,
+  Slide07,
+  Slide08,
+  Slide09,
+  Slide10,
+} from "~/components/slides/deck10_ep_bva";
+
+export default defineDeck({
+  meta,
+  slides: [
+    {
+      type: "custom",
+      component: Slide01,
+      id: "epbva-1",
+      stepCount: 0,
+      notes: "Hook: Nabila at the theme park height gate (120–190 cm) shows 3 zones + 2 sharp edge lines, pivoting straight into Age, Amount, and Password Length fields. Autoplay.",
+    },
+    {
+      type: "custom",
+      component: Slide02,
+      id: "epbva-2",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "Step 1: Exhaustive testing is impossible (Checkout Amount 100–5000 BDT = 4,901 valid + infinite invalid). Step 2: 4 ISTQB Black-Box techniques — spotlight EP & BVA today.",
+    },
+    {
+      type: "custom",
+      component: Slide03,
+      id: "epbva-3",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "3-Zone Number-Line Partition Bar on Password Length (8–20 chars): Invalid Low 1234 (Step 1), Valid Pass@1234567 (Step 2), Invalid High 25 chars + unordered Payment Method EP note (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide04,
+      id: "epbva-4",
+      stepCount: 2,
+      initialStep: 0,
+      notes: "Step 1: Off-by-one bug (> 8 && < 20) passes middle 12 chars but breaks Pass@123 (8 chars). Step 2: Deliver Junior QA interview rule slowly — BVA applies only to ordered partitions, never dropdowns.",
+    },
+    {
+      type: "custom",
+      component: Slide05,
+      id: "epbva-5",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Dual Number-Line Track on Age (18–60): Step 1 2-Point BVA (17, 18, 60, 61 = 4 values, not 2!), Step 2 3-Point BVA (+19, +59 = 6 values), Step 3 when to use 2-Point vs high-risk 3-Point.",
+    },
+    {
+      type: "custom",
+      component: Slide06,
+      id: "epbva-6",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "3-Step Combined EP + BVA Flow Lane on Age (18–60): EP Map (Step 1) -> Pin BVA Edges 17, 18, 60, 61 covering all 3 zones (Step 2) -> +1 Nominal 30 & clean = 5 smart values (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide07,
+      id: "epbva-7",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "3 Real-World Form Traps: Invalid Isolation / Error Masking (Step 1), Step Size / Decimal 99.99 & 5000.01 (Step 2), Extra Invalid Classes empty, abc, 0/-100, 8 spaces (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide08,
+      id: "epbva-8",
+      stepCount: 3,
+      initialStep: 0,
+      notes: "Walkthrough Part 1 Matrix: Age 18–60 with 2-Point = 5 values + extras (Step 1), Checkout Amount 100–5000 BDT high-risk 3-Point (Step 2), Final 7 smart values + 0/-100 & paisa reminder (Step 3).",
+    },
+    {
+      type: "custom",
+      component: Slide09,
+      id: "epbva-9",
+      stepCount: 4,
+      initialStep: 0,
+      notes: "Walkthrough Part 2 Executable Sheet for Password Length (8–20 chars): TC-PWD-01 7 chars (Step 1), TC-PWD-02 8 chars & TC-PWD-03 12 chars (Step 2), TC-PWD-04 20 & TC-PWD-05 21 chars (Step 3), TC-PWD-06 8 spaces (Step 4).",
+    },
+    {
+      type: "custom",
+      component: Slide10,
+      id: "epbva-10",
+      stepCount: 0,
+      notes: "Recap only: EP valid+invalid classes, BVA ordered edges, 2-Point vs 3-Point, Combine + Invalid Isolation. No next-video teaser.",
+    },
+  ],
+});

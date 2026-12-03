@@ -13,21 +13,21 @@
 | Video | Topic Title | Status | Deck / Brief Slug |
 |---|---|---:|---|
 | M01 V01 | SQA Foundations: Mindset, Career & Junior QA Daily Life | 🎨 Slides Ready | `01_sqa_foundations_mindset_career` |
-| M01 V02 | SDLC Models: Waterfall, V-Model & Iterative | ⬜ | — |
+| M01 V02 | SDLC Models: Waterfall, V-Model & Iterative | 🎨 Slides Ready *(script locked)* | `02_sdlc_models_waterfall_vmodel_iterative` |
 | M01 V03 | Agile & Scrum: QA's Role in Modern Sprints | 🎨 Slides Ready *(22 slides, script locked)* | `03_agile_scrum_qa_role_in_sprints` |
-| M01 V04 | STLC, Test Deliverables & Basic Test Planning | 🎨 Slides Ready *(23 slides, script locked, 4 images)* | `04_stlc_test_deliverables_basic_test_planning` |
-| M01 V05 | Testing Levels & Box Approaches | ⬜ | — |
-| M01 V06 | Testing Types & Manual vs Automation | ⬜ | — |
+| M01 V04 | STLC, Test Deliverables & Basic Test Planning | 🎨 Slides Ready *(23 slides, script locked, 4/4 animated images verified)* | `04_stlc_test_deliverables_basic_test_planning` |
+| M01 V05 | Testing Levels & Box Approaches | 🎨 Slides Ready *(13 slides, script locked, 5/5 animated images verified)* | `05_testing_levels_box_approaches` |
+| M01 V06 | Testing Types & Manual vs Automation | 🎨 Slides Ready *(13 slides, script locked, 3/3 animated images verified)* | `06_testing_types_manual_vs_automation` |
 
 ### Module 02: Test Analysis & Test Case Design Techniques (6 Videos)
 | Video | Topic Title | Status | Deck / Brief Slug |
 |---|---|---:|---|
-| M02 V01 | Requirements Analysis & User Stories | 🎨 Slides Ready *(combined draft)* | `02_sdlc_models_waterfall_vmodel_iterative` |
-| M02 V02 | Test Scenario Identification | 🎨 Slides Ready *(combined draft)* | `02_sdlc_models_waterfall_vmodel_iterative` |
-| M02 V03 | Writing Test Cases: Standard Template, Priority & Traceability | ⬜ | — |
-| M02 V04 | Equivalence Partitioning & Boundary Value Analysis | ⬜ | — |
-| M02 V05 | Decision Table & State Transition Testing | ⬜ | — |
-| M02 V06 | AI-Assisted Test Case Generation & Human Verification | ⬜ | — |
+| M02 V01 | Requirements Analysis & User Stories | 🎨 Slides Ready *(10 slides, script locked, 3/3 animated images verified)* | `07_requirements_analysis_user_stories` |
+| M02 V02 | Test Scenario Identification | 🎨 Slides Ready *(10 slides, script locked, 3/3 animated images verified)* | `08_test_scenario_identification` |
+| M02 V03 | Writing Test Cases: Standard Template, Priority & Traceability | 🎨 Slides Ready *(11 slides, script locked, 2/2 animated images verified)* | `09_writing_test_cases_template_priority_traceability` |
+| M02 V04 | Equivalence Partitioning & Boundary Value Analysis | 🎨 Slides Ready *(10 slides, script locked, 3/3 animated images verified)* | `10_equivalence_partitioning_boundary_value_analysis` |
+| M02 V05 | Decision Table & State Transition Testing | 🎨 Slides Ready *(10 slides, script locked, 2/2 animated images + coded s02 verified)* | `11_decision_table_state_transition_testing` |
+| M02 V06 | AI-Assisted Test Case Generation & Human Verification | 🎨 Slides Ready *(10 slides, script locked, 3/3 animated images verified)* | `12_ai_assisted_test_case_generation_human_verification` |
 
 ---
 
